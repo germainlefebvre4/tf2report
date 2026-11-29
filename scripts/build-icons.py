@@ -5,9 +5,10 @@ The packs are downloaded by hand (they are not committed):
   AWS     https://aws.amazon.com/architecture/icons/
   Azure   https://learn.microsoft.com/azure/architecture/icons/
   Google  https://cloud.google.com/icons
+  Kubernetes  https://github.com/kubernetes/community/tree/main/icons (Apache-2.0 or CC-BY-4.0)
 
 Usage:
-  scripts/build-icons.py [--aws DIR] [--azure DIR] [--gcp DIR ...]
+  scripts/build-icons.py [--aws DIR] [--azure DIR] [--gcp DIR ...] [--k8s DIR]
 
 Each --gcp may be given several times (core products and category packs).
 Output: pkg/report/icons/vendor/<cloud>/<family-id>.svg, one file per family id of
@@ -56,6 +57,16 @@ GCP = {
     "gcp-disk": "Hyperdisk-512-color",
 }
 
+# Kubernetes resource icons (icons/svg/resources/unlabeled): family id -> file name.
+K8S = {
+    "k8s-c-role": "c-role", "k8s-cm": "cm", "k8s-crb": "crb", "k8s-crd": "crd", "k8s-cronjob": "cronjob",
+    "k8s-deploy": "deploy", "k8s-ds": "ds", "k8s-ep": "ep", "k8s-hpa": "hpa", "k8s-ing": "ing",
+    "k8s-job": "job", "k8s-limits": "limits", "k8s-netpol": "netpol", "k8s-ns": "ns", "k8s-pod": "pod",
+    "k8s-psp": "psp", "k8s-pv": "pv", "k8s-pvc": "pvc", "k8s-quota": "quota", "k8s-rb": "rb",
+    "k8s-role": "role", "k8s-rs": "rs", "k8s-sa": "sa", "k8s-sc": "sc", "k8s-secret": "secret",
+    "k8s-sts": "sts", "k8s-svc": "svc", "k8s-vpa": "vpa",
+}
+
 
 def index(root, pattern):
     return {p.stem: p for p in pathlib.Path(root).expanduser().rglob(pattern)}
@@ -79,9 +90,17 @@ def clean(svg):
         svg = re.sub(r'class="([^"]*)"', inline, svg)
         svg = re.sub(r"<style[^>]*>.*?</style>", "", svg, flags=re.S)
         svg = re.sub(r"<defs>\s*</defs>", "", svg)
+    # Inkscape editor data (Kubernetes pack): metadata block, namedview, sodipodi/inkscape attributes.
+    svg = re.sub(r"<metadata[^>]*>.*?</metadata>", "", svg, flags=re.S)
+    svg = re.sub(r"<sodipodi:namedview.*?(/>|</sodipodi:namedview>)", "", svg, flags=re.S)
+    svg = re.sub(r'\s(?:sodipodi|inkscape):[\w-]+="[^"]*"', "", svg)
+    svg = re.sub(r"</?a(\s[^>]*)?>", "", svg)  # anchor wrappers without link (Inkscape layer ids)
     svg = re.sub(r"<\?xml[^>]*\?>", "", svg)
     svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
-    return re.sub(r">\s+<", "><", svg).strip() + "\n"
+    svg = re.sub(r'\sxmlns:(?!xlink)[\w]+="[^"]*"', "", svg)  # unused namespace declarations
+    svg = re.sub(r"(\d+\.\d{3})\d+", r"\1", svg)  # 3 decimals are plenty for an icon drawn at 24 px
+    svg = re.sub(r"\s+", " ", svg)
+    return re.sub(r">\s+<", "><", svg).strip().replace(" >", ">").replace(" />", "/>") + "\n"
 
 
 def build(cloud, mapping, files, name_of):
@@ -104,14 +123,17 @@ def main():
     ap.add_argument("--aws")
     ap.add_argument("--azure")
     ap.add_argument("--gcp", action="append", default=[])
+    ap.add_argument("--k8s", help="icons/svg directory of kubernetes/community")
     args = ap.parse_args()
-    if not (args.aws or args.azure or args.gcp):
+    if not (args.aws or args.azure or args.gcp or args.k8s):
         ap.error("give at least one pack")
     if args.aws:
         build("aws", AWS, index(args.aws, "*.svg"), lambda k: k)
     if args.azure:
         files = {re.sub(r"^\d+-icon-service-", "", p.stem): p for p in pathlib.Path(args.azure).expanduser().rglob("*.svg")}
         build("azure", AZURE, files, lambda k: k)
+    if args.k8s:
+        build("k8s", K8S, index(pathlib.Path(args.k8s).expanduser() / "resources" / "unlabeled", "*.svg"), lambda k: k)
     if args.gcp:
         files = {}
         for d in args.gcp:

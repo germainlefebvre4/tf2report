@@ -1,0 +1,409 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "resource_changes": [
+    {
+      "address": "kubernetes_namespace.app",
+      "mode": "managed",
+      "type": "kubernetes_namespace",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "SYNTHETIC-DIAGRAM-OLD-app",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-app"
+        },
+        "after": {
+          "name": "SYNTHETIC-DIAGRAM-VALUE-app",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-app"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {
+          "secret": true
+        },
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "kubernetes_config_map.settings",
+      "mode": "managed",
+      "type": "kubernetes_config_map",
+      "name": "settings",
+      "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "SYNTHETIC-DIAGRAM-VALUE-settings",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-settings"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "kubernetes_secret.token",
+      "mode": "managed",
+      "type": "kubernetes_secret",
+      "name": "token",
+      "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "SYNTHETIC-DIAGRAM-VALUE-token",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-token"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "kubernetes_deployment.web",
+      "mode": "managed",
+      "type": "kubernetes_deployment",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "name": "SYNTHETIC-DIAGRAM-OLD-web",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-web"
+        },
+        "after": {
+          "name": "SYNTHETIC-DIAGRAM-VALUE-web",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-web"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {
+          "secret": true
+        },
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "kubernetes_service.web",
+      "mode": "managed",
+      "type": "kubernetes_service",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "SYNTHETIC-DIAGRAM-VALUE-web",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-web"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "kubernetes_ingress_v1.web",
+      "mode": "managed",
+      "type": "kubernetes_ingress_v1",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "name": "SYNTHETIC-DIAGRAM-OLD-web",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-web"
+        },
+        "after": {
+          "name": "SYNTHETIC-DIAGRAM-VALUE-web",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-web"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {
+          "secret": true
+        },
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "kubernetes_persistent_volume_claim.data",
+      "mode": "managed",
+      "type": "kubernetes_persistent_volume_claim",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "name": "SYNTHETIC-DIAGRAM-OLD-data",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-data"
+        },
+        "after": null,
+        "after_unknown": {},
+        "before_sensitive": {
+          "secret": true
+        },
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "kubernetes_service_account.web",
+      "mode": "managed",
+      "type": "kubernetes_service_account",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "SYNTHETIC-DIAGRAM-VALUE-web",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-web"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "helm_release.monitoring",
+      "mode": "managed",
+      "type": "helm_release",
+      "name": "monitoring",
+      "provider_name": "registry.terraform.io/hashicorp/helm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "SYNTHETIC-DIAGRAM-VALUE-monitoring",
+          "secret": "SYNTHETIC-DIAGRAM-SECRET-monitoring"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "kubernetes_namespace.app",
+          "mode": "managed",
+          "type": "kubernetes_namespace",
+          "name": "app",
+          "provider_config_key": "kubernetes",
+          "expressions": {}
+        },
+        {
+          "address": "kubernetes_config_map.settings",
+          "mode": "managed",
+          "type": "kubernetes_config_map",
+          "name": "settings",
+          "provider_config_key": "kubernetes",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "ref0": {
+              "references": [
+                "kubernetes_namespace.app.metadata",
+                "kubernetes_namespace.app"
+              ]
+            }
+          }
+        },
+        {
+          "address": "kubernetes_secret.token",
+          "mode": "managed",
+          "type": "kubernetes_secret",
+          "name": "token",
+          "provider_config_key": "kubernetes",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "ref0": {
+              "references": [
+                "kubernetes_namespace.app.metadata",
+                "kubernetes_namespace.app"
+              ]
+            }
+          }
+        },
+        {
+          "address": "kubernetes_service_account.web",
+          "mode": "managed",
+          "type": "kubernetes_service_account",
+          "name": "web",
+          "provider_config_key": "kubernetes",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "ref0": {
+              "references": [
+                "kubernetes_namespace.app.metadata",
+                "kubernetes_namespace.app"
+              ]
+            }
+          }
+        },
+        {
+          "address": "kubernetes_deployment.web",
+          "mode": "managed",
+          "type": "kubernetes_deployment",
+          "name": "web",
+          "provider_config_key": "kubernetes",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "ref0": {
+              "references": [
+                "kubernetes_config_map.settings.metadata",
+                "kubernetes_config_map.settings"
+              ]
+            },
+            "blk1": [
+              {
+                "inner": {
+                  "references": [
+                    "kubernetes_secret.token.metadata"
+                  ]
+                }
+              }
+            ],
+            "ref2": {
+              "references": [
+                "kubernetes_service_account.web.metadata",
+                "kubernetes_service_account.web"
+              ]
+            }
+          }
+        },
+        {
+          "address": "kubernetes_service.web",
+          "mode": "managed",
+          "type": "kubernetes_service",
+          "name": "web",
+          "provider_config_key": "kubernetes",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "ref0": {
+              "references": [
+                "kubernetes_deployment.web.metadata",
+                "kubernetes_deployment.web"
+              ]
+            }
+          }
+        },
+        {
+          "address": "kubernetes_ingress_v1.web",
+          "mode": "managed",
+          "type": "kubernetes_ingress_v1",
+          "name": "web",
+          "provider_config_key": "kubernetes",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "ref0": {
+              "references": [
+                "kubernetes_service.web.metadata",
+                "kubernetes_service.web"
+              ]
+            }
+          }
+        },
+        {
+          "address": "kubernetes_persistent_volume_claim.data",
+          "mode": "managed",
+          "type": "kubernetes_persistent_volume_claim",
+          "name": "data",
+          "provider_config_key": "kubernetes",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "ref0": {
+              "references": [
+                "kubernetes_namespace.app.metadata",
+                "kubernetes_namespace.app"
+              ]
+            }
+          }
+        },
+        {
+          "address": "helm_release.monitoring",
+          "mode": "managed",
+          "type": "helm_release",
+          "name": "monitoring",
+          "provider_config_key": "helm",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "ref0": {
+              "references": [
+                "kubernetes_namespace.app.metadata",
+                "kubernetes_namespace.app"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

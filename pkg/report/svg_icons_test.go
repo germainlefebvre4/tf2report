@@ -183,7 +183,7 @@ func TestVendorIcons(t *testing.T) {
 	for id := range vendor.icons {
 		counts[id[:strings.Index(id, "-")]]++
 	}
-	for cloud, min := range map[string]int{"aws": 20, "azure": 20, "gcp": 5} {
+	for cloud, min := range map[string]int{"aws": 20, "azure": 20, "gcp": 5, "k8s": 25} {
 		if counts[cloud] < min {
 			t.Errorf("%s vendor icons = %d, want at least %d", cloud, counts[cloud], min)
 		}

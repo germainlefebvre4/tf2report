@@ -65,7 +65,7 @@ var categoryKeywords = []struct {
 }
 
 var providerFamilies = []struct{ prefix, family string }{
-	{"aws_", "aws"}, {"azurerm_", "azure"}, {"google_", "gcp"},
+	{"aws_", "aws"}, {"azurerm_", "azure"}, {"google_", "gcp"}, {"kubernetes_", "k8s"},
 }
 
 // Family returns the ordered icon chain of a resource type: its service family
@@ -75,6 +75,8 @@ var providerFamilies = []struct{ prefix, family string }{
 func Family(resourceType, _ string) []string {
 	var chain []string
 	if svc, ok := serviceFamilies[resourceType]; ok {
+		chain = append(chain, svc)
+	} else if svc, ok := kubernetesFamilies[resourceType]; ok {
 		chain = append(chain, svc)
 	}
 	prefix := resourceType

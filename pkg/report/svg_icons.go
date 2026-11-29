@@ -47,7 +47,7 @@ var allowedAttrs = map[string]bool{
 	"opacity": true, "transform": true, "style": true, "offset": true, "stop-color": true,
 	"stop-opacity": true, "gradientUnits": true, "gradientTransform": true, "spreadMethod": true,
 	"fx": true, "fy": true, "clip-path": true, "clipPathUnits": true, "href": true,
-	"preserveAspectRatio": true, "version": true,
+	"preserveAspectRatio": true, "version": true, "pointer-events": true,
 }
 
 var urlRef = regexp.MustCompile(`url\(\s*#([^)\s]+)\s*\)`)
