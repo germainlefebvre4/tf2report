@@ -14,6 +14,7 @@ tf2report/
 │   └── tf2report/          # CLI application
 ├── pkg/
 │   ├── config/             # Configuration management
+│   ├── diagram/            # Render-independent diagram model (Scene, layout, details)
 │   ├── report/             # Report formatters
 │   └── terraform/          # Terraform plan parsing
 ├── docs/                   # Documentation
@@ -64,12 +65,29 @@ Terraform plan parsing and analysis.
 **Key files:**
 - `types.go` - Terraform plan data structures
 - `parser.go` - Plan parsing and filtering logic
+- `configuration.go`, `address.go`, `reference.go` - Plan `configuration` section and resource references
+- `paths.go` - Tolerant decoding of `replace_paths`
 
 **Responsibilities:**
 - Parse Terraform plan JSON
 - Extract resource changes
 - Filter by type and action
 - Generate summary statistics
+
+### `pkg/diagram`
+
+Everything the SVG format needs that does not depend on drawing: selection of the resources to draw, containers, dependency edges, icon families, layered layout and the change `Detail` of each node.
+
+**Key files:**
+- `scene.go` - `Scene`, `Container`, `Node`, `Edge`, `Options`
+- `build.go`, `select.go`, `edges.go` - Scene construction
+- `layout.go`, `layering.go`, `routing.go` - Integer coordinates
+- `family.go`, `family_k8s.go` - Resource type to icon family
+- `detail*.go` - Changed attributes, sensitivity rules, value display
+
+**Responsibilities:**
+- Decide what may be said about a change: a sensitive or masked value is never copied into the Scene, and no value at all unless `Options.ShowValues` is set
+- Stay independent of any renderer (layout never reads a `Detail`)
 
 ### `pkg/report`
 
@@ -80,6 +98,9 @@ Report generation and formatting.
 - `markdown.go` - Markdown formatter
 - `text.go` - Plain text formatter
 - `json.go` - JSON formatter
+- `svg.go`, `svg_render.go`, `svg_style.go` - SVG diagram formatter
+- `svg_tooltip.go` - Tooltip text (address, changed attributes, replacement reason)
+- `svg_icons.go`, `icons/` - Built-in glyphs, embedded vendor icons (`icons/vendor/`), user icon pack loader
 
 **Responsibilities:**
 - Format reports in multiple formats
@@ -102,6 +123,8 @@ Summary struct
 [pkg/report/Formatter]
         ↓
 Formatted output
+
+svg format only:  Plan → [pkg/diagram Build + Layout] → Scene → [pkg/report SVGFormatter] → SVG
 ```
 
 ## Key Concepts

@@ -30,12 +30,13 @@ tf2report --plan terraform.tfplan.json
 
 #### `--format, -f <format>`
 
-Output format: `markdown` (default), `text`, or `json`.
+Output format: `markdown` (default), `text`, `json`, or `svg`.
 
 ```bash
 tf2report --plan terraform.tfplan.json --format markdown
 tf2report --plan terraform.tfplan.json --format text
 tf2report --plan terraform.tfplan.json --format json
+tf2report --plan terraform.tfplan.json --format svg > diagram.svg
 ```
 
 #### `--type, -t <type>`
@@ -49,11 +50,34 @@ tf2report --plan terraform.tfplan.json --type aws_instance --type aws_s3_bucket
 
 #### `--action, -a <action>`
 
-Filter by action: `create`, `update`, `delete`, or `replace`. Can be specified multiple times.
+Filter by action: `create`, `update`, `delete`, `replace`, or `no-op` (unchanged resources, drawn muted by the svg format). Can be specified multiple times.
 
 ```bash
 tf2report --plan terraform.tfplan.json --action create
 tf2report --plan terraform.tfplan.json --action delete --action replace
+```
+
+#### `--icons-dir <dir>`
+
+Directory of SVG icons for the `svg` format. Read-only and not recursive; ignored with other formats. Icon pack rules:
+
+- One flat directory, read non-recursively; only `*.svg` files are used.
+- File names are family ids: `aws-ec2.svg`, `azure-vm.svg`, `gcp-gce.svg`, `aws.svg`, `azure.svg`,
+  `gcp.svg`, `compute.svg`, `network.svg`, `storage.svg`, `database.svg`, `security.svg`, `generic.svg`.
+- For each resource the first existing file along its chain wins; at each level the pack wins over the embedded service icon, which wins over the built-in glyph.
+- At most 256 KiB per file. Allowed elements: `svg g path rect circle ellipse line polyline polygon defs
+  linearGradient radialGradient stop clipPath title desc`.
+- Rejected content: scripts, `on*` attributes, `<style>`, `<image>`, `<use>`, `<foreignObject>`, external
+  or non-fragment `href`, `url(` or `@import` in `style`, DOCTYPE and entities.
+- A rejected file is skipped (listed with `--verbose`) and the next candidate is used.
+- A missing or unreadable directory is an error before any output. With a format other than `svg`, `--icons-dir` is ignored.
+
+#### `--show-values`
+
+With the `svg` format, add the previous and new value of attributes that are neither sensitive nor secret-looking to the tooltips. Off by default; a flag only (no configuration key, no environment variable); ignored with other formats (a notice is printed with `--verbose`). Values marked sensitive by the plan or under a secret-looking name are never shown.
+
+```bash
+tf2report --plan terraform.tfplan.json --format svg --show-values > diagram.svg
 ```
 
 #### `--config <path>`
@@ -192,6 +216,32 @@ Perfect for:
 - Automation scripts
 - Metrics collection
 - Custom analysis
+
+## SVG Diagram
+
+```bash
+tf2report --plan terraform.tfplan.json --format svg > diagram.svg
+```
+
+Each status is shown by color, symbol and border style, never by color alone:
+
+| Status | Color | Symbol | Border |
+|--------|-------|--------|--------|
+| create | green | `+` | solid |
+| update | orange | `~` | dashed |
+| delete | red | `-` | dotted |
+| replace | purple | `-/+` | dash-dot |
+| no-op | grey, muted | none | thin solid |
+
+Limits:
+
+- No isometric rendering and no PNG export: the output is one 2D SVG document.
+- A reference to a module output points to the module container, not to the producing resource.
+- Deleted resources have no arrows, because their relations are no longer in the configuration.
+- Data sources are never drawn. Arrows towards resources that are not drawn are omitted.
+- The visible diagram carries no attribute value; tooltips carry attribute names and causes, and values only with `--show-values` (sensitive and secret-looking values are never shown).
+
+Tooltips: hover a resource to read its complete name and why it changes (attribute names and, for a replacement, the reason and the attributes that force it). No value is shown unless `--show-values` is given; values marked sensitive by the plan, or under a secret-looking name, are never shown. See the Output Formats page for the exact content and limits. A shared image reveals resource names and, with `--show-values`, plain values: review it before sharing.
 
 ## Filtering
 

@@ -6,6 +6,8 @@ type Plan struct {
 	TerraformVersion string            `json:"terraform_version"`
 	ResourceChanges  []ResourceChange  `json:"resource_changes"`
 	OutputChanges    map[string]Change `json:"output_changes,omitempty"`
+	// Configuration is nil when the plan has no configuration section.
+	Configuration *Configuration `json:"configuration,omitempty"`
 }
 
 // ResourceChange represents a single resource change in the plan.
@@ -28,6 +30,9 @@ type Change struct {
 	AfterUnknown    map[string]interface{} `json:"after_unknown,omitempty"`
 	BeforeSensitive map[string]interface{} `json:"before_sensitive,omitempty"`
 	AfterSensitive  map[string]interface{} `json:"after_sensitive,omitempty"`
+	// ReplacePaths lists the attributes that force a replacement; empty when
+	// the plan does not give them.
+	ReplacePaths AttributePaths `json:"replace_paths,omitempty"`
 }
 
 // ActionType represents possible Terraform actions.

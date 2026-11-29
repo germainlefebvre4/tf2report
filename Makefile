@@ -4,7 +4,6 @@
 # Variables
 BINARY_NAME := tf2report
 CMD_DIR := cmd/tf2report
-CMD_MAIN_FILE := $(CMD_DIR)/main.go
 BUILD_DIR := bin
 GO := go
 GOFLAGS := -v
@@ -34,7 +33,7 @@ BUILD_LDFLAGS := $(LDFLAGS) -X 'main.appVersion=$(VERSION)' -X 'main.buildCommit
 .PHONY: build
 build:
 	@echo "Building $(BUILD_DIR)/$(BINARY_NAME)..."
-	$(GO) build -ldflags="$(BUILD_LDFLAGS)" -o $(BUILD_DIR)/$(BINARY_NAME) $(CMD_MAIN_FILE)
+	$(GO) build -ldflags="$(BUILD_LDFLAGS)" -o $(BUILD_DIR)/$(BINARY_NAME) ./$(CMD_DIR)
 	@chmod +x $(BUILD_DIR)/$(BINARY_NAME)
 	@echo "Build complete: $(BUILD_DIR)/$(BINARY_NAME)"
 
@@ -104,6 +103,18 @@ run: build
 fixtures:
 	./scripts/gen-plans.sh
 
+# Render every sample plan as an SVG diagram and write a gallery to review it in a browser
+SVG_SAMPLES_DIR ?= $(BUILD_DIR)/svg-samples
+
+.PHONY: svg-samples
+svg-samples: build
+	./scripts/svg-samples.sh $(BUILD_DIR)/$(BINARY_NAME) $(SVG_SAMPLES_DIR)
+
+# Regenerate the example diagram embedded in the documentation
+.PHONY: svg-doc
+svg-doc:
+	./scripts/svg-doc.sh
+
 # Build for multiple platforms
 .PHONY: release
 release: clean
@@ -150,6 +161,8 @@ help:
 	@echo "  verify       - Verify dependencies"
 	@echo "  deps         - Download dependencies"
 	@echo "  run          - Build and run the application on examples/sample-plan.json"
+	@echo "  svg-samples  - Render all sample plans as SVG into $(SVG_SAMPLES_DIR) with an index.html gallery"
+	@echo "  svg-doc      - Regenerate the example diagram used by the documentation"
 	@echo "  fixtures     - Regenerate testdata/plans/{terraform,opentofu} (see testdata/README.md)"
 	@echo "  release      - Build for multiple platforms"
 	@echo "  help         - Show this help message"

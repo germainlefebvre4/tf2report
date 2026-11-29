@@ -8,11 +8,12 @@ Detailed guide to tf2report's output formats and when to use each one.
 
 ## Overview
 
-tf2report supports three output formats, each optimized for different use cases:
+tf2report supports four output formats, each optimized for different use cases:
 
 - **Markdown** - Human-readable format with tables and sections
 - **Text** - Plain text format for terminal display
 - **JSON** - Structured format for programmatic consumption
+- **SVG** - 2D architecture diagram of the changed resources
 
 ## Markdown Format
 
@@ -284,6 +285,87 @@ For each resource type:
 ```bash
 tf2report --plan plan.json --format json
 ```
+
+## SVG Format
+
+![Example SVG diagram generated from examples/svg-network.json](/img/svg-network.svg)
+
+Generated with `tf2report --plan examples/svg-network.json --format svg`.
+
+One SVG document on standard output with provider and module containers, one node per resource, dependency arrows, a legend and icons. The output is deterministic. The visible text is addresses, types, names, providers and statuses; details of a change are in tooltips (see below).
+
+### Status cues
+
+Each status is shown by color, symbol and border style, never by color alone:
+
+| Status | Color | Symbol | Border |
+|--------|-------|--------|--------|
+| create | green | `+` | solid |
+| update | orange | `~` | dashed |
+| delete | red | `-` | dotted |
+| replace | purple | `-/+` | dash-dot |
+| no-op | grey, muted | none | thin solid |
+
+### Selection
+
+```bash
+tf2report --plan plan.json --format svg > diagram.svg
+```
+
+### What is drawn
+
+| `--type` | `--action` | create, update, delete, replace | no-op | Dependency context |
+|----------|------------|---------------------------------|-------|--------------------|
+| not given | not given | all | no | yes, one hop, muted |
+| given | not given | matching types | no | no |
+| any | given | matching, among those left after filtering | only if `no-op` is in the list | no |
+
+### Icons
+
+Each resource gets an icon chosen along a chain: service family, provider family, category
+(`compute`, `network`, `storage`, `database`, `security`), then `generic`. The binary embeds six
+generic glyphs (the five categories and `generic`) and a selection of about 90 official AWS, Azure, Google
+Cloud and Kubernetes service icons (see `pkg/report/icons/vendor/NOTICE.md`). Other service and provider icons come
+from a user pack given with `--icons-dir <dir>`, which wins over the embedded ones:
+
+- One flat directory, read non-recursively; only `*.svg` files are used.
+- File names are family ids: `aws-ec2.svg`, `azure-vm.svg`, `gcp-gce.svg`, `aws.svg`, `azure.svg`,
+  `gcp.svg`, `compute.svg`, `network.svg`, `storage.svg`, `database.svg`, `security.svg`, `generic.svg`.
+- For each resource the first existing file along its chain wins; at each level the pack wins over the embedded service icon, which wins over the built-in glyph.
+- At most 256 KiB per file. Allowed elements: `svg g path rect circle ellipse line polyline polygon defs
+  linearGradient radialGradient stop clipPath title desc`.
+- Rejected content: scripts, `on*` attributes, `<style>`, `<image>`, `<use>`, `<foreignObject>`, external
+  or non-fragment `href`, `url(` or `@import` in `style`, DOCTYPE and entities.
+- A rejected file is skipped (listed with `--verbose`) and the next candidate is used.
+- A missing or unreadable directory is an error before any output. With a format other than `svg`, `--icons-dir` is ignored.
+
+### Tooltips (change details)
+
+Hover (or focus) a resource to see its complete name and why it changes. The text is the SVG `<title>` of the node, so no box gets wider:
+
+- create, delete, or unchanged (dependency context): the address and the status only;
+- update: `Changed attributes (N)` with the path of each attribute that differs, tagged `added`, `removed`, `known after apply` or `sensitive`;
+- replace: the reason in plain words and `Forces replacement (N)` with the attributes that force it (the plan does not always give them, and says so).
+
+Containers carry a tooltip with their complete label (the provider name or the full module path).
+
+Sensitivity policy:
+
+- By default no value is shown: attribute names only.
+- `--show-values` adds the previous and new value of attributes that are neither sensitive nor secret-looking, on one line of at most 40 characters; lists and maps are summarized (`[3 items]`, `{4 keys}`).
+- A value marked sensitive by the plan is never shown, with or without `--show-values`. An attribute whose name looks like a secret (`password`, `token`, `secret`, `api_key`, `connection_string` and similar) is masked the same way even when the plan does not mark it.
+- Limits: at most 10 attributes per tooltip, then `and N more`; at most 1500 characters per tooltip (the complete address is never cut).
+- A viewer that shows no tooltip shows the same diagram and loses only these details.
+
+Warning: a shared image reveals resource names and addresses and, with `--show-values`, plain attribute values. A secret embedded in a plain value (for example a password inside a URL) cannot be detected. Review an image before sharing it and keep `--show-values` off for plans you do not control.
+
+### Limits
+
+- No isometric rendering and no PNG export: the output is one 2D SVG document.
+- A reference to a module output points to the module container, not to the producing resource.
+- Deleted resources have no arrows, because their relations are no longer in the configuration.
+- Data sources are never drawn. Arrows towards resources that are not drawn are omitted.
+- The visible diagram carries no attribute value. Tooltips carry attribute names and causes, and values only with `--show-values`; sensitive and secret-looking values are never shown.
 
 ## Format Selection
 

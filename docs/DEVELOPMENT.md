@@ -23,11 +23,13 @@ tf2report/
 │   ├── config/             # Configuration loading
 │   │   ├── loader.go
 │   │   └── types.go
+│   ├── diagram/            # Render-independent Scene and layout
 │   ├── report/             # Report generation
 │   │   ├── formatter.go
 │   │   ├── markdown.go
 │   │   ├── text.go
-│   │   └── json.go
+│   │   ├── json.go
+│   │   └── svg*.go         # SVG renderer and icon loader
 │   └── terraform/          # Terraform plan parsing
 │       ├── parser.go
 │       └── types.go
@@ -160,6 +162,8 @@ Follow the guidelines in `.github/instructions/makefile.instructions.md`:
 3. Add the format to `NewFormatter()` in `formatter.go`
 4. Update documentation
 
+Renderers that draw a picture consume the `Scene` built by `pkg/diagram` instead of reading the plan directly, so selection, containers, edges and layout are shared and testable without SVG.
+
 ### Adding New Filters
 
 1. Add filter logic in `pkg/terraform/parser.go`
@@ -189,6 +193,20 @@ make test-coverage
 ```
 
 This generates `coverage.html` which can be opened in a browser.
+
+### Reviewing the SVG diagrams
+
+```bash
+make svg-samples
+```
+
+This renders every sample plan (and a few filter variants) into `bin/svg-samples/` and writes an
+`index.html` gallery to review the diagrams in a browser. Use `SVG_SAMPLES_DIR=<dir>` to change the output
+directory. The embedded cloud icons are regenerated from the official packs with `scripts/build-icons.py`.
+
+The example image shown in the README and in the documentation comes from `examples/svg-network.json`.
+Regenerate it with `make svg-doc`; the `svg-doc` pre-commit hook does it when `pkg/diagram`, `pkg/report`
+or that example plan change.
 
 ### Test Layers
 
