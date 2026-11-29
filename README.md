@@ -11,7 +11,8 @@ Summarize Terraform plan changes into human-readable reports.
 - Parse Terraform plan files in JSON format
 - Extract and summarize resource changes
 - Multiple output formats: Markdown, plain text, JSON, SVG diagram
-- SVG architecture diagram with provider and module containers, dependency arrows, status legend and icons
+- SVG architecture diagram with provider and module containers, dependency arrows, status legend and official AWS, Azure, Google Cloud and Kubernetes icons
+- Tooltips on the diagram explain why a resource changes (changed attributes, replacement reason); values are hidden unless `--show-values` is given, and sensitive values are never shown
 - Filter by resource type and change action
 - Configuration file support
 - CI/CD integration friendly

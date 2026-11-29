@@ -40,6 +40,14 @@ Build with race detection and debug symbols:
 make dev
 ```
 
+### Review the SVG diagrams
+
+Render many sample plans into `bin/svg-samples/` with an `index.html` gallery (needs `jq`):
+
+```bash
+make svg-samples
+```
+
 ### Clean Build
 
 Remove old artifacts and rebuild:
