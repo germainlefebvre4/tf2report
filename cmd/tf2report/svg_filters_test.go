@@ -48,7 +48,7 @@ func TestCLI_SVG_Filters(t *testing.T) {
 				t.Errorf("arrows = %d, want %d", got, tt.edges)
 			}
 			for _, a := range tt.wantTitle {
-				if !strings.Contains(res.Stdout, "<title>"+a+"</title>") {
+				if !strings.Contains(res.Stdout, "<title>"+a+"&#xA;Status: ") {
 					t.Errorf("missing node %s", a)
 				}
 			}

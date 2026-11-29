@@ -29,7 +29,7 @@ func TestSVG_Document(t *testing.T) {
 		t.Errorf("desc does not summarize the statuses:\n%s", doc)
 	}
 	for _, addr := range []string{"aws_instance.web", "aws_instance.worker[0]", "aws_s3_bucket.old"} {
-		if !strings.Contains(doc, "<title>"+addr+"</title>") {
+		if !strings.Contains(doc, "<title>"+addr+"&#xA;Status: ") {
 			t.Errorf("node tooltip for %s is missing", addr)
 		}
 	}
@@ -115,7 +115,7 @@ func TestSVG_Truncation(t *testing.T) {
 	if !strings.Contains(doc, "…</text>") {
 		t.Errorf("long name is not truncated with an ellipsis")
 	}
-	if !strings.Contains(doc, "<title>aws_instance."+long+"</title>") {
+	if !strings.Contains(doc, "<title>aws_instance."+long+"&#xA;Status: create</title>") {
 		t.Errorf("tooltip must keep the full address")
 	}
 }

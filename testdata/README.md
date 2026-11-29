@@ -107,6 +107,8 @@ section, for the `svg` format. Every attribute value in them is an invented mark
   including a `depends_on`.
 - `modules-context.json`: a module output reference, an unchanged resource referenced by a changed one
   (dependency context), an unreferenced unchanged one, a `count` module pair and a `random` resource.
+- `kubernetes.json`: kubernetes provider resources (namespace, config map, secret, deployment, service, ingress,
+  volume claim) with references, plus a `helm_release` that falls back to the generic icon.
 - `cycle.json`: two resources that reference each other, plus an independent one.
 - `no-configuration.json`: valid plan without a `configuration` key (older format version).
 

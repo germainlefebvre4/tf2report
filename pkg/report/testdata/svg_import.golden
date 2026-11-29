@@ -9,10 +9,10 @@
 <g class="legend">
 <g transform="translate(24 24)"><rect x="0" y="0" width="40" height="20" rx="5" fill="#ffe8cc" stroke="#953800" stroke-width="2" stroke-dasharray="6 3"/><text x="20" y="14" text-anchor="middle" font-weight="bold" fill="#953800">~</text><text x="48" y="14" fill="#1f2328">update</text></g>
 </g>
-<g class="container provider"><rect x="52" y="76" width="216" height="108" rx="6" fill="#f6f8fa" stroke="#afb8c1" stroke-width="1"/><text x="60" y="92" font-weight="bold" fill="#1f2328">terraform</text></g>
+<g class="container provider"><title>terraform</title><rect x="52" y="76" width="216" height="108" rx="6" fill="#f6f8fa" stroke="#afb8c1" stroke-width="1"/><text x="60" y="92" font-weight="bold" fill="#1f2328">terraform</text></g>
 <g class="edges">
 </g>
 <g class="nodes">
-<g class="node status-update" color="#1f2328"><title>terraform_data.adopted</title><rect x="68" y="116" width="184" height="52" rx="5" fill="#ffe8cc" stroke="#953800" stroke-width="2" stroke-dasharray="6 3"/><use href="#icon-generic" x="76" y="130" width="24" height="24"/><text x="108" y="137" font-weight="bold" fill="#1f2328">adopted</text><text x="244" y="137" text-anchor="end" font-weight="bold" fill="#953800">~</text><text x="108" y="154" fill="#1f2328">terraform_data</text></g>
+<g class="node status-update" role="img" tabindex="0" color="#1f2328"><title>terraform_data.adopted&#xA;Status: update&#xA;Changed attributes (2):&#xA;- input (added)&#xA;- output (known after apply)</title><rect x="68" y="116" width="184" height="52" rx="5" fill="#ffe8cc" stroke="#953800" stroke-width="2" stroke-dasharray="6 3"/><use href="#icon-generic" x="76" y="130" width="24" height="24"/><text x="108" y="137" font-weight="bold" fill="#1f2328">adopted</text><text x="244" y="137" text-anchor="end" font-weight="bold" fill="#953800">~</text><text x="108" y="154" fill="#1f2328">terraform_data</text></g>
 </g>
 </svg>

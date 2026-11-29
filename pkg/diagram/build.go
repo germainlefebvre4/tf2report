@@ -10,10 +10,11 @@ import (
 
 // Build selects the resources to draw, groups them in containers, resolves the
 // dependency edges and adds the dependency context. Coordinates are filled by
-// Layout. The Scene holds no attribute value.
+// Layout. A Detail holds no sensitive or masked value, and no value at all
+// unless Options.ShowValues is set.
 func Build(plan *terraform.Plan, opts Options) (*Scene, error) {
 	drawn := Select(plan, opts)
-	candidates := candidateNodes(plan)
+	candidates := candidateNodes(plan, opts)
 	drawnSet := make(map[string]bool, len(drawn))
 	for _, rc := range drawn {
 		drawnSet[rc.Address] = true
@@ -35,7 +36,7 @@ func Build(plan *terraform.Plan, opts Options) (*Scene, error) {
 		n.ID = "n" + strconv.Itoa(i+1)
 	}
 
-	scene := &Scene{Nodes: nodes, Empty: len(nodes) == 0}
+	scene := &Scene{Nodes: nodes, Empty: len(nodes) == 0, ShowValues: opts.ShowValues}
 	scene.Containers = buildContainers(nodes)
 	allEdges := append([]Edge{}, edges...)
 	scene.Edges = finalizeEdges(append(allEdges, moduleEdges(relations, byConfig, drawnSet, scene.Containers)...))
@@ -45,7 +46,7 @@ func Build(plan *terraform.Plan, opts Options) (*Scene, error) {
 
 // candidateNodes makes a node for every managed resource instance of the plan,
 // whatever its status, so that edges can resolve their ends.
-func candidateNodes(plan *terraform.Plan) []*Node {
+func candidateNodes(plan *terraform.Plan, opts Options) []*Node {
 	var nodes []*Node
 	for _, rc := range plan.ResourceChanges {
 		if !drawable(rc) {
@@ -61,6 +62,7 @@ func candidateNodes(plan *terraform.Plan) []*Node {
 			Provider:      provider,
 			Status:        statusOf(rc),
 			Family:        Family(rc.Type, provider),
+			Detail:        buildDetail(rc, opts),
 		})
 	}
 	return nodes

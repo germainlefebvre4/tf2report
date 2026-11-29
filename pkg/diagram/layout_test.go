@@ -1,6 +1,8 @@
 package diagram
 
 import (
+	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/germainlefebvre4/tf2report/pkg/terraform"
@@ -117,5 +119,63 @@ func TestLayout_EmptyAndDeterministic(t *testing.T) {
 	}
 	if a.Width != b.Width || a.Height != b.Height {
 		t.Error("scene size differs between runs")
+	}
+}
+
+// geometry lists every coordinate of a laid out scene.
+func geometry(s *Scene) []int {
+	out := []int{s.Width, s.Height}
+	for _, n := range s.Nodes {
+		out = append(out, n.X, n.Y, n.W, n.H, n.Layer)
+	}
+	var walk func(cs []*Container)
+	walk = func(cs []*Container) {
+		for _, c := range cs {
+			out = append(out, c.X, c.Y, c.W, c.H)
+			walk(c.Children)
+		}
+	}
+	walk(s.Containers)
+	for _, e := range s.Edges {
+		for _, p := range e.Points {
+			out = append(out, p.X, p.Y)
+		}
+	}
+	return out
+}
+
+func TestLayout_IgnoresDetail(t *testing.T) {
+	plan := loadDiagramFixture(t, "diagram/change-details.json")
+	base := laidOut(t, plan, Options{})
+	if len(base.Nodes) == 0 {
+		t.Fatal("no node drawn")
+	}
+	want := geometry(base)
+
+	huge := &Detail{Reason: strings.Repeat("very long reason ", 200)}
+	for i := 0; i < 200; i++ {
+		huge.Attributes = append(huge.Attributes, Attribute{Path: strings.Repeat("p", 300) + itoa(i), Old: "o", New: "n"})
+	}
+	tests := []struct {
+		name   string
+		detail *Detail
+	}{
+		{"no detail", nil},
+		{"huge detail", huge},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			s, err := Build(plan, Options{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, n := range s.Nodes {
+				n.Detail = tt.detail
+			}
+			Layout(s)
+			if got := geometry(s); !reflect.DeepEqual(got, want) {
+				t.Errorf("geometry changed with %s", tt.name)
+			}
+		})
 	}
 }

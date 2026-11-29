@@ -1,0 +1,382 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "resource_changes": [
+    {
+      "address": "aws_instance.web",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "instance_type": "synthetic-plain-small",
+          "root_block_device": [
+            {
+              "volume_size": 8,
+              "volume_type": "gp2"
+            }
+          ],
+          "monitoring": true,
+          "ebs_block_device": [
+            {
+              "d": 1
+            },
+            {
+              "d": 2
+            },
+            {
+              "d": 3
+            }
+          ],
+          "ami": "synthetic-plain-ami-old",
+          "license_key": "SYNTHETIC-SECRET-LICENSE-OLD",
+          "admin_password": "SYNTHETIC-SECRET-UNMARKED-OLD",
+          "description": "synthetic-plain-short",
+          "notes": "synthetic-plain-notes-old"
+        },
+        "after": {
+          "instance_type": "synthetic-plain-large",
+          "root_block_device": [
+            {
+              "volume_size": 20,
+              "volume_type": "gp2"
+            }
+          ],
+          "tags": {
+            "Name": "synthetic-plain-web",
+            "Env": "synthetic-plain-dev"
+          },
+          "ebs_block_device": [
+            {
+              "d": 1
+            },
+            {
+              "d": 2
+            },
+            {
+              "d": 3
+            },
+            {
+              "d": 4
+            }
+          ],
+          "license_key": "SYNTHETIC-SECRET-LICENSE-NEW",
+          "admin_password": "SYNTHETIC-SECRET-UNMARKED",
+          "description": "synthetic-plain-long-description-long-description-long-description-long-description-long-description-long-description-long-description-long-description-",
+          "notes": "line1 <b> & \"quoted\"\nline2\ttabbed"
+        },
+        "after_unknown": {
+          "ami": true
+        },
+        "before_sensitive": {
+          "license_key": true
+        },
+        "after_sensitive": {
+          "license_key": true
+        }
+      }
+    },
+    {
+      "address": "aws_db_instance.main",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "username": "synthetic-plain-admin-old",
+          "password": "SYNTHETIC-SECRET-DB-OLD"
+        },
+        "after": {
+          "username": "synthetic-plain-admin-new",
+          "password": "SYNTHETIC-SECRET-DB-NEW"
+        },
+        "before_sensitive": {
+          "password": true
+        },
+        "after_sensitive": {
+          "password": true
+        }
+      }
+    },
+    {
+      "address": "aws_instance.forced",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "forced",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "ami": "synthetic-plain-ami-1",
+          "root_block_device": [
+            {
+              "volume_type": "synthetic-plain-gp2"
+            }
+          ]
+        },
+        "after": {
+          "ami": "synthetic-plain-ami-2",
+          "root_block_device": [
+            {
+              "volume_type": "synthetic-plain-gp3"
+            }
+          ]
+        },
+        "replace_paths": [
+          [
+            "ami"
+          ],
+          [
+            "root_block_device",
+            0,
+            "volume_type"
+          ]
+        ]
+      },
+      "action_reason": "replace_because_cannot_update"
+    },
+    {
+      "address": "aws_instance.tainted",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "tainted",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "ami": "synthetic-plain-ami-1"
+        },
+        "after": {
+          "ami": "synthetic-plain-ami-1"
+        }
+      },
+      "action_reason": "replace_because_tainted"
+    },
+    {
+      "address": "aws_instance.noreason",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "noreason",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "ami": "synthetic-plain-ami-1"
+        },
+        "after": {
+          "ami": "synthetic-plain-ami-2"
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.created",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "created",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "synthetic-plain-bucket"
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.gone",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "gone",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "bucket": "synthetic-plain-gone"
+        },
+        "after": null
+      }
+    },
+    {
+      "address": "aws_security_group_rule.allow_ingress_from_the_bastion_host_to_the_internal_load_balancer",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "allow_ingress_from_the_bastion_host_to_the_internal_load_balancer",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "cidr": "synthetic-plain-10.0.0.0/8"
+        },
+        "after": {
+          "cidr": "synthetic-plain-10.1.0.0/16"
+        }
+      }
+    },
+    {
+      "address": "aws_subnet.private[2]",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "cidr_block": "synthetic-plain-10.0.2.0/24"
+        },
+        "after": {
+          "cidr_block": "synthetic-plain-10.0.3.0/24"
+        }
+      }
+    },
+    {
+      "address": "module.net.aws_vpc.main",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "cidr_block": "synthetic-plain-10.0.0.0/16"
+        },
+        "after": {
+          "cidr_block": "synthetic-plain-10.9.0.0/16"
+        }
+      },
+      "module_address": "module.net"
+    },
+    {
+      "address": "aws_lambda_function.legacy",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "legacy",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "api_token": "SYNTHETIC-SECRET-TOKEN-OLD",
+          "memory_size": 128
+        },
+        "after": {
+          "api_token": "SYNTHETIC-SECRET-TOKEN-NEW",
+          "memory_size": 256
+        }
+      }
+    },
+    {
+      "address": "aws_instance.many",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "many",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "attr01": "synthetic-plain-old-01",
+          "attr02": "synthetic-plain-old-02",
+          "attr03": "synthetic-plain-old-03",
+          "attr04": "synthetic-plain-old-04",
+          "attr05": "synthetic-plain-old-05",
+          "attr06": "synthetic-plain-old-06",
+          "attr07": "synthetic-plain-old-07",
+          "attr08": "synthetic-plain-old-08",
+          "attr09": "synthetic-plain-old-09",
+          "attr10": "synthetic-plain-old-10",
+          "attr11": "synthetic-plain-old-11",
+          "attr12": "synthetic-plain-old-12"
+        },
+        "after": {
+          "attr01": "synthetic-plain-new-01",
+          "attr02": "synthetic-plain-new-02",
+          "attr03": "synthetic-plain-new-03",
+          "attr04": "synthetic-plain-new-04",
+          "attr05": "synthetic-plain-new-05",
+          "attr06": "synthetic-plain-new-06",
+          "attr07": "synthetic-plain-new-07",
+          "attr08": "synthetic-plain-new-08",
+          "attr09": "synthetic-plain-new-09",
+          "attr10": "synthetic-plain-new-10",
+          "attr11": "synthetic-plain-new-11",
+          "attr12": "synthetic-plain-new-12"
+        }
+      }
+    },
+    {
+      "address": "aws_subnet.shared",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "shared",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "cidr_block": "synthetic-plain-10.0.9.0/24"
+        },
+        "after": {
+          "cidr_block": "synthetic-plain-10.0.9.0/24"
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_instance.web",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "web",
+          "provider_config_key": "aws",
+          "expressions": {
+            "subnet_id": {
+              "references": [
+                "aws_subnet.shared.id",
+                "aws_subnet.shared"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_subnet.shared",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "shared",
+          "provider_config_key": "aws"
+        }
+      ]
+    }
+  }
+}

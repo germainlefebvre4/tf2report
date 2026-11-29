@@ -9,7 +9,8 @@ import (
 )
 
 // TestSVG_SafetyMatrix draws every diagram and sensitive fixture with every option set and checks
-// well-formedness, absence of attribute values and determinism.
+// well-formedness, determinism and the two value rules: no value at all without ShowValues, no withheld
+// value with it.
 func TestSVG_SafetyMatrix(t *testing.T) {
 	fixtures, err := filepath.Glob(filepath.Join("..", "..", "testdata", "plans", "diagram", "*.json"))
 	if err != nil {
@@ -23,21 +24,29 @@ func TestSVG_SafetyMatrix(t *testing.T) {
 		"terraform/moved.json", "terraform/import.json")
 
 	optionSets := map[string]SVGOptions{
-		"no filter":     {},
-		"type filter":   {TypeFiltered: true},
-		"action filter": {ActionFiltered: true},
-		"valid pack":    {IconsDir: testdataIcons("valid")},
-		"hostile pack":  {IconsDir: testdataIcons("hostile")},
+		"no filter":                   {},
+		"type filter":                 {TypeFiltered: true},
+		"action filter":               {ActionFiltered: true},
+		"valid pack":                  {IconsDir: testdataIcons("valid")},
+		"hostile pack":                {IconsDir: testdataIcons("hostile")},
+		"show values":                 {ShowValues: true},
+		"show values + action filter": {ShowValues: true, ActionFiltered: true},
 	}
 	for _, name := range names {
 		values := attributeValues(t, name)
+		withheld := withheldValues(t, name)
 		for optName, opts := range optionSets {
 			t.Run(name+"/"+optName, func(t *testing.T) {
 				plan := loadRealPlan(t, name)
 				first := renderSVG(t, plan, opts)
 				assertWellFormed(t, first)
 				ids := identifiers(plan)
-				for _, v := range values {
+				// Without ShowValues no value at all may appear; with it, no withheld value may.
+				forbidden := values
+				if opts.ShowValues {
+					forbidden = withheld
+				}
+				for _, v := range forbidden {
 					if len(v) >= 6 && !strings.Contains(ids, v) && strings.Contains(first, v) {
 						t.Errorf("output contains attribute value %q", v)
 					}

@@ -17,6 +17,8 @@ func TestSVG_Golden(t *testing.T) {
 		{"azure_network", "diagram/azure-network.json"},
 		{"gcp_network", "diagram/gcp-network.json"},
 		{"modules_context", "diagram/modules-context.json"},
+		{"kubernetes", "diagram/kubernetes.json"},
+		{"change_details", "diagram/change-details.json"},
 		{"cycle", "diagram/cycle.json"},
 		{"no_configuration", "diagram/no-configuration.json"},
 		{"empty_config", "terraform/empty-config.json"},
@@ -33,6 +35,16 @@ func TestSVG_Golden(t *testing.T) {
 			assertGolden(t, "svg_"+fx.name+".golden", got)
 		})
 	}
+}
+
+// TestSVG_GoldenShowValues pins the values mode: the diff against the default golden is the title text only.
+func TestSVG_GoldenShowValues(t *testing.T) {
+	plan := loadRealPlan(t, "diagram/change-details.json")
+	opts := SVGOptions{ShowValues: true}
+	got := render(t, NewSVGFormatter(opts), plan, terraform.NewSummary(plan.ResourceChanges))
+	assertWellFormed(t, got)
+	assertDeterministic(t, NewSVGFormatter(opts), plan, terraform.NewSummary(plan.ResourceChanges))
+	assertGolden(t, "svg_change_details_values.golden", got)
 }
 
 func TestSVG_GoldenOptions(t *testing.T) {

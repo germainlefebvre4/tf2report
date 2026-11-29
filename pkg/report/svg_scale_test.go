@@ -2,8 +2,10 @@ package report
 
 import (
 	"fmt"
+	"html"
 	"testing"
 	"time"
+	"unicode/utf8"
 
 	"github.com/germainlefebvre4/tf2report/pkg/terraform"
 )
@@ -128,3 +130,47 @@ func filterAction(plan *terraform.Plan, actions ...terraform.ActionType) *terraf
 	plan.ResourceChanges = terraform.FilterByAction(plan.ResourceChanges, actions)
 	return plan
 }
+
+// updateHeavyPlan makes n updated resources with attrs changed attributes each.
+func updateHeavyPlan(n, attrs int) *terraform.Plan {
+	plan := &terraform.Plan{}
+	for i := 0; i < n; i++ {
+		before := map[string]interface{}{}
+		after := map[string]interface{}{}
+		for a := 0; a < attrs; a++ {
+			key := "attribute_with_a_rather_long_name_" + itoa(a)
+			before[key] = "synthetic-plain-old-value-" + itoa(a)
+			after[key] = "synthetic-plain-new-value-" + itoa(a)
+		}
+		name := "r" + itoa(i)
+		plan.ResourceChanges = append(plan.ResourceChanges, terraform.ResourceChange{
+			Address: "aws_instance." + name, Mode: "managed", Type: "aws_instance", Name: name,
+			ProviderName: "registry.terraform.io/hashicorp/aws",
+			Change:       terraform.Change{Actions: []string{"update"}, Before: before, After: after},
+		})
+	}
+	return plan
+}
+
+// TestScale_UpdateHeavy pins SC-006: 300 updates of 30 attributes render within the budget, every
+// tooltip stays within its bound and the document stays small.
+func TestScale_UpdateHeavy(t *testing.T) {
+	for _, show := range []bool{false, true} {
+		t.Run(fmt.Sprintf("show=%v", show), func(t *testing.T) {
+			plan := updateHeavyPlan(300, 30)
+			opts := SVGOptions{ShowValues: show}
+			assertScale(t, plan, opts)
+			doc := renderSVG(t, plan, opts)
+			if len(doc) > 600*1024 {
+				t.Errorf("document is %d bytes, want at most %d", len(doc), 600*1024)
+			}
+			for _, m := range titleElement.FindAllString(doc, -1) {
+				if n := utf8.RuneCountInString(xmlUnescape(m)); n > maxTooltipRunes+len("<title></title>") {
+					t.Fatalf("a title has %d runes, want at most %d", n, maxTooltipRunes)
+				}
+			}
+		})
+	}
+}
+
+func xmlUnescape(s string) string { return html.UnescapeString(s) }

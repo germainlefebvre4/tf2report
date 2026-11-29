@@ -16,6 +16,10 @@ type SVGOptions struct {
 	// action filter; they decide no-op visibility and dependency context.
 	TypeFiltered   bool
 	ActionFiltered bool
+	// ShowValues adds the previous and new values of non-sensitive attributes to
+	// the tooltips. Values marked sensitive or under a secret-looking name are
+	// never shown. Default off.
+	ShowValues bool
 	// OnSkip, when set, is called for each icon file that is skipped. The
 	// formatter itself never writes to standard error.
 	OnSkip func(file, reason string)
@@ -41,6 +45,7 @@ func (f *SVGFormatter) Format(plan *terraform.Plan, _ *terraform.Summary, w io.W
 	scene, err := diagram.Build(plan, diagram.Options{
 		TypeFiltered:   f.opts.TypeFiltered,
 		ActionFiltered: f.opts.ActionFiltered,
+		ShowValues:     f.opts.ShowValues,
 	})
 	if err != nil {
 		return fmt.Errorf("failed to build diagram: %w", err)

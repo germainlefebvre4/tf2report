@@ -43,13 +43,17 @@ const (
 type Options struct {
 	TypeFiltered   bool
 	ActionFiltered bool
+	// ShowValues lets a Detail carry shortened previous and new values of
+	// attributes that are neither sensitive nor secret-looking. Off by default.
+	ShowValues bool
 }
 
 // Point is an integer coordinate.
 type Point struct{ X, Y int }
 
 // Scene is the picture of one plan: everything a renderer needs, in integer
-// coordinates. No field holds a resource attribute value.
+// coordinates. A Detail holds no value marked sensitive or masked, and no value
+// at all unless Options.ShowValues is set.
 type Scene struct {
 	Containers []*Container // one per provider, sorted by provider name
 	Nodes      []*Node      // sorted by address
@@ -58,6 +62,9 @@ type Scene struct {
 	Width      int          // content bounding box
 	Height     int
 	Empty      bool // nothing is drawn
+	// ShowValues repeats Options.ShowValues, so that a renderer knows whether
+	// values were requested.
+	ShowValues bool
 }
 
 // Container groups nodes: a provider, or a module instance inside a provider.
@@ -92,6 +99,9 @@ type Node struct {
 	Layer         int
 	X, Y          int
 	W, H          int
+	// Detail tells why the resource changes; nil unless the node is an update
+	// or a replace. Layout never reads it.
+	Detail *Detail
 }
 
 // Edge links a dependent node to its dependency: a node, or a module container.

@@ -30,6 +30,9 @@ type Change struct {
 	AfterUnknown    map[string]interface{} `json:"after_unknown,omitempty"`
 	BeforeSensitive map[string]interface{} `json:"before_sensitive,omitempty"`
 	AfterSensitive  map[string]interface{} `json:"after_sensitive,omitempty"`
+	// ReplacePaths lists the attributes that force a replacement; empty when
+	// the plan does not give them.
+	ReplacePaths AttributePaths `json:"replace_paths,omitempty"`
 }
 
 // ActionType represents possible Terraform actions.

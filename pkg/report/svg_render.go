@@ -140,6 +140,7 @@ func (r *renderer) writeContainer(c *diagram.Container) {
 	}
 	label := truncate(c.Label, (c.W-16)/charWidth)
 	r.b.WriteString(`<g class="container ` + string(c.Kind) + `">` +
+		"<title>" + esc(containerTooltip(c)) + "</title>" +
 		`<rect x="` + itoa(r.ox+c.X) + `" y="` + itoa(r.oy+c.Y) + `" width="` + itoa(c.W) + `" height="` + itoa(c.H) +
 		`" rx="6" fill="` + fill + `" stroke="` + colorContainer + `" stroke-width="1"/>` +
 		`<text x="` + itoa(r.ox+c.X+8) + `" y="` + itoa(r.oy+c.Y+16) + `" font-weight="bold" fill="` + colorText + `">` +
@@ -183,8 +184,8 @@ func (r *renderer) writeNode(n *diagram.Node) {
 		symbol = ""
 	}
 	x, y := r.ox+n.X, r.oy+n.Y
-	r.b.WriteString(`<g class="` + class + `" color="` + colorText + `">`)
-	r.b.WriteString("<title>" + esc(n.Address) + "</title>")
+	r.b.WriteString(`<g class="` + class + `" role="img" tabindex="0" color="` + colorText + `">`)
+	r.b.WriteString("<title>" + esc(nodeTooltip(n, r.scene.ShowValues)) + "</title>")
 	r.b.WriteString(boxRect(x, y, n.W, n.H, style))
 	if id, ok := r.chain[n]; ok {
 		r.b.WriteString(`<use href="#icon-` + esc(id) + `" x="` + itoa(x+8) + `" y="` + itoa(y+(n.H-iconSize)/2) +
