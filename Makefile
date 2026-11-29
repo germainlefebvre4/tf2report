@@ -103,6 +103,13 @@ run: build
 fixtures:
 	./scripts/gen-plans.sh
 
+# Render every sample plan as an SVG diagram and write a gallery to review it in a browser
+SVG_SAMPLES_DIR ?= $(BUILD_DIR)/svg-samples
+
+.PHONY: svg-samples
+svg-samples: build
+	./scripts/svg-samples.sh $(BUILD_DIR)/$(BINARY_NAME) $(SVG_SAMPLES_DIR)
+
 # Build for multiple platforms
 .PHONY: release
 release: clean
@@ -149,6 +156,7 @@ help:
 	@echo "  verify       - Verify dependencies"
 	@echo "  deps         - Download dependencies"
 	@echo "  run          - Build and run the application on examples/sample-plan.json"
+	@echo "  svg-samples  - Render all sample plans as SVG into $(SVG_SAMPLES_DIR) with an index.html gallery"
 	@echo "  fixtures     - Regenerate testdata/plans/{terraform,opentofu} (see testdata/README.md)"
 	@echo "  release      - Build for multiple platforms"
 	@echo "  help         - Show this help message"
