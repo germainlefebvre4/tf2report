@@ -106,6 +106,10 @@ tf2report --plan terraform.tfplan.json --format svg > diagram.svg
 
 ### SVG diagram
 
+![Example SVG diagram generated from examples/svg-network.json](docs/github-pages/static/img/svg-network.svg)
+
+Generated with `tf2report --plan examples/svg-network.json --format svg`.
+
 Each status is shown by color, symbol and border style, never by color alone:
 
 | Status | Color | Symbol | Border |

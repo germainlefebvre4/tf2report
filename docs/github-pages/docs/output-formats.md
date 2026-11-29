@@ -288,6 +288,10 @@ tf2report --plan plan.json --format json
 
 ## SVG Format
 
+![Example SVG diagram generated from examples/svg-network.json](/img/svg-network.svg)
+
+Generated with `tf2report --plan examples/svg-network.json --format svg`.
+
 One SVG document on standard output with provider and module containers, one node per resource, dependency arrows, a legend and icons. The output is deterministic. The visible text is addresses, types, names, providers and statuses; details of a change are in tooltips (see below).
 
 ### Status cues

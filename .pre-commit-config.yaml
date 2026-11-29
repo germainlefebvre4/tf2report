@@ -25,6 +25,12 @@ repos:
         entry: bash -c 'go run ./cmd/tf2report -h > docs/github-pages/static/helper.out'
         language: system
         verbose: true
+      - id: svg-doc
+        name: svg-doc
+        entry: bash -c 'scripts/svg-doc.sh'
+        language: system
+        pass_filenames: false
+        files: ^(pkg/(diagram|report)/.*\.(go|svg)|examples/svg-network\.json|scripts/svg-doc\.sh)$
       - id: update-dockerhub-readme
         name: update-dockerhub-readme
         entry: bash -c 'scripts/update-dockerhub-readme.sh'

@@ -127,6 +127,10 @@ tf2report --plan plan.json --format json
 
 ## SVG Format
 
+![Example SVG diagram generated from examples/svg-network.json](github-pages/static/img/svg-network.svg)
+
+Generated with `tf2report --plan examples/svg-network.json --format svg`.
+
 ### Characteristics
 
 - One SVG document on standard output, no external resource, script or font

@@ -204,6 +204,10 @@ This renders every sample plan (and a few filter variants) into `bin/svg-samples
 `index.html` gallery to review the diagrams in a browser. Use `SVG_SAMPLES_DIR=<dir>` to change the output
 directory. The embedded cloud icons are regenerated from the official packs with `scripts/build-icons.py`.
 
+The example image shown in the README and in the documentation comes from `examples/svg-network.json`.
+Regenerate it with `make svg-doc`; the `svg-doc` pre-commit hook does it when `pkg/diagram`, `pkg/report`
+or that example plan change.
+
 ### Test Layers
 
 The test suite pins the current behavior of the tool (characterization tests). It has three layers:
