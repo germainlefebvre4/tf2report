@@ -53,7 +53,7 @@ with a generated 300-resource plan guards it.
 
 **Constraints**: offline and read-only; deterministic output (integers only, sorted iteration, no
 map ranging in output paths); no attribute value in the image; text escaped; user SVG icons
-sanitized by allowlist; no official AWS/Azure/GCP artwork committed (spec FR-013); gocyclo limit
+sanitized by allowlist; only a curated selection of official AWS/Azure/GCP/Kubernetes icons committed under `icons/vendor/` (spec FR-013, license accepted); gocyclo limit
 15 (layout and renderer are split into small functions).
 
 **Scale/Scope**: 4 user stories, 24 functional requirements. One new package (`pkg/diagram`)

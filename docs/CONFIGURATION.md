@@ -52,7 +52,7 @@ verbosity: info
 - **Type:** String
 - **Default:** `markdown`
 - **Valid Values:** `markdown`, `text`, `json`, `svg`
-- **Description:** Format for the generated report. `TF2REPORT_OUTPUT_FORMAT=svg` selects the SVG diagram. There is no configuration key or environment variable for `--icons-dir`; it is a flag only.
+- **Description:** Format for the generated report. `TF2REPORT_OUTPUT_FORMAT=svg` selects the SVG diagram. There is no configuration key or environment variable for `--icons-dir` or `--show-values`; they are flags only.
 
 ### `filters.resource_types`
 

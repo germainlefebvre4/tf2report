@@ -100,8 +100,9 @@ on, and that resources without relations are laid out without arrows.
 
 The reviewer recognizes services faster from an icon than from a resource type name. Each
 resource shows an icon matching its kind (compute, network, storage, database, security, or
-a specific service for the common AWS, Azure and GCP services). A user who has the official
-icon packs can supply them to replace the built-in icons.
+a specific service for the common AWS, Azure, GCP and Kubernetes services, using a selection
+of the official icons embedded in the tool). A user who has other icons or full official packs
+can supply them to replace the embedded ones.
 
 **Why this priority**: Icons improve recognition but the diagram is already useful with plain
 labeled boxes. They can be delivered after stories 1 and 2.
@@ -217,7 +218,12 @@ the output for attribute values.
   (compute, network, storage, database, security), then a generic icon. A type the tool does
   not know MUST NOT cause an error.
 - **FR-013**: The tool MUST include built-in generic icons so that a diagram needs no external
-  file. Official cloud provider icons MUST NOT be shipped with the tool in this version.
+  file. Amended after the license check: it MUST also embed a selection of the official AWS,
+  Azure, GCP and Kubernetes service icons (about 90, one per common service), kept apart from
+  the generic glyphs, sourced and licensed as stated in a notice shipped with them, and produced
+  by a repeatable script from the official packs. The selection MUST stay small (a few hundred
+  kilobytes in total); full official packs MUST NOT be embedded. At each level of the chain the
+  user pack wins over the embedded service icon, which wins over the generic glyph.
 - **FR-014**: The user MUST be able to provide a directory of icons with an `--icons-dir`
   option; icons found there take precedence over the built-in ones for the families they
   match. With any format other than `svg`, `--icons-dir` MUST be ignored without failing, and
@@ -229,7 +235,7 @@ the output for attribute values.
   used instead. A missing or unreadable icon directory MUST give an actionable error.
 - **FR-017**: The image MUST NOT contain any attribute value (before, after, unknown or
   sensitive) of the plan; it MAY contain resource addresses, types, names, providers,
-  modules and statuses only.
+  modules and statuses only. Superseded by specs/003-diagram-change-details FR-016: the image may contain attribute names, causes and, on request, non-sensitive values; it never contains a sensitive or masked value.
 - **FR-018**: All text drawn in the image MUST be escaped so that arbitrary resource names
   cannot break the image or inject content.
 - **FR-019**: The existing type and action filters MUST apply to the diagram; the containers
@@ -281,7 +287,7 @@ the output for attribute values.
   with the `svg` format, including plans with unknown providers, unknown types, no
   relations, cycles and no changes.
 - **SC-005**: Searching the image for any attribute value of the test plans, including values
-  marked as sensitive, finds none.
+  marked as sensitive, finds none. Superseded by specs/003-diagram-change-details FR-016: the image may contain attribute names, causes and, on request, non-sensitive values; it never contains a sensitive or masked value.
 - **SC-006**: A plan of 300 resources is turned into an image in under 2 seconds on a
   standard developer machine.
 - **SC-007**: A reviewer finds the container (provider and module) of a given resource in the
@@ -308,8 +314,12 @@ the output for attribute values.
   the resource that produces them, and recovering the relations of resources to delete.
   The diagram model is kept separate from the drawing so that an isometric rendering can
   reuse it later.
-- Official AWS, Azure and GCP icons are not committed or shipped until their license terms
-  are checked; this version ships generic icons only.
+- The license terms of the official AWS, Azure, GCP and Kubernetes icon sets were accepted by
+  the maintainer (2026-11-27; Kubernetes icons: Apache-2.0 or CC-BY-4.0, attribution shipped). A
+  selection of service icons is embedded; the rest of each pack is not. The provider level
+  (`aws`, `azure`, `gcp`, `k8s`) and the Google category icons are not embedded. Google core
+  products cover only 7 services and the Kubernetes set has no Helm icon: those types fall
+  back to category or generic glyphs.
 - Existing fixtures contain almost no relations between resources, so new synthetic fixtures
   for AWS, Azure and GCP (network, subnet, instance) are needed for the tests, in line with
   the rule that committed fixtures contain synthetic data only.

@@ -56,6 +56,7 @@ Flags:
   -p, --plan string        path to Terraform plan JSON file
   -t, --type strings       filter by resource type (can be specified multiple times)
   -v, --verbose            verbose output
+      --show-values        show previous and new values of non-sensitive attributes in svg tooltips (hidden by default)
       --version            version for tf2report
 ```
 

@@ -131,7 +131,9 @@ Limits:
 - A reference to a module output points to the module container, not to the producing resource.
 - Deleted resources have no arrows, because their relations are no longer in the configuration.
 - Data sources are never drawn. Arrows towards resources that are not drawn are omitted.
-- The diagram carries addresses, types, names, providers and statuses only, never attribute values.
+- The visible diagram carries no attribute value; tooltips carry attribute names and causes, and values only with `--show-values` (sensitive and secret-looking values are never shown).
+
+Tooltips: hover a resource to read its complete name and why it changes (attribute names and, for a replacement, the reason and the attributes that force it). No value is shown unless `--show-values` is given; values marked sensitive by the plan, or under a secret-looking name, are never shown. See `docs/OUTPUT_FORMATS.md` for the exact content and limits. A shared image reveals resource names and, with `--show-values`, plain values: review it before sharing.
 
 ### Filtering
 
@@ -176,6 +178,7 @@ tf2report
 - `--type, -t <type>` - Filter by resource type (repeatable)
 - `--action, -a <action>` - Filter by action: create, update, delete, replace, no-op (repeatable; `no-op` is meaningful for svg)
 - `--icons-dir <dir>` - Directory of SVG icons for the svg format (ignored for other formats)
+- `--show-values` - Show previous and new values of non-sensitive attributes in svg tooltips (off by default; ignored for other formats)
 - `--config <path>` - Configuration file path (default: ./tf2report.yaml)
 - `--verbose, -v` - Enable verbose output
 - `--help, -h` - Display help

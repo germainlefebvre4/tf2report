@@ -72,6 +72,14 @@ Directory of SVG icons for the `svg` format. Read-only and not recursive; ignore
 - A rejected file is skipped (listed with `--verbose`) and the next candidate is used.
 - A missing or unreadable directory is an error before any output. With a format other than `svg`, `--icons-dir` is ignored.
 
+#### `--show-values`
+
+With the `svg` format, add the previous and new value of attributes that are neither sensitive nor secret-looking to the tooltips. Off by default; a flag only (no configuration key, no environment variable); ignored with other formats (a notice is printed with `--verbose`). Values marked sensitive by the plan or under a secret-looking name are never shown.
+
+```bash
+tf2report --plan terraform.tfplan.json --format svg --show-values > diagram.svg
+```
+
 #### `--config <path>`
 
 Path to configuration file (default: `./tf2report.yaml`).
@@ -231,7 +239,9 @@ Limits:
 - A reference to a module output points to the module container, not to the producing resource.
 - Deleted resources have no arrows, because their relations are no longer in the configuration.
 - Data sources are never drawn. Arrows towards resources that are not drawn are omitted.
-- The diagram carries addresses, types, names, providers and statuses only, never attribute values.
+- The visible diagram carries no attribute value; tooltips carry attribute names and causes, and values only with `--show-values` (sensitive and secret-looking values are never shown).
+
+Tooltips: hover a resource to read its complete name and why it changes (attribute names and, for a replacement, the reason and the attributes that force it). No value is shown unless `--show-values` is given; values marked sensitive by the plan, or under a secret-looking name, are never shown. See the Output Formats page for the exact content and limits. A shared image reveals resource names and, with `--show-values`, plain values: review it before sharing.
 
 ## Filtering
 

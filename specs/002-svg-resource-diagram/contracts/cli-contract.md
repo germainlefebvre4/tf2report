@@ -56,7 +56,7 @@ The document is UTF-8, a single `<svg>` root, no XML declaration dependency on e
 | Nodes | `<g class="node status-create|update|delete|replace|noop" [context]>` with a `<title>` holding the full address, a `<rect>` (border style by status), the status symbol, the name and type text, and a `<use>` of the icon. |
 | Icons | Each used icon appears once as `<symbol id="icon-...">` in `<defs>`; nodes reference it with `<use href="#icon-...">`. |
 | Text | All text and attribute values are XML-escaped; no characters invalid in XML 1.0. |
-| Content | Only addresses, types, names, providers, modules and statuses. Never an attribute value (before, after, unknown, sensitive). |
+| Content | Only addresses, types, names, providers, modules and statuses. Never an attribute value (before, after, unknown, sensitive). Superseded by specs/003-diagram-change-details FR-016: the image may contain attribute names, causes and, on request, non-sensitive values; it never contains a sensitive or masked value. |
 | Determinism | Same plan and options give identical bytes. Coordinates are integers. |
 | Status cues | create green `+` solid; update orange `~` dashed; delete red `-` dotted; replace purple `-/+` dash-dot; no-op grey, muted, no symbol. Color is never the only cue. |
 
@@ -90,6 +90,6 @@ user pack wins, then the embedded service icon, then the built-in glyph. The pro
 - `report.NewSVGFormatter(report.SVGOptions{...})` returns a formatter with options. It implements
   the unchanged `Formatter` interface.
 - `diagram.Build(plan, diagram.Options) (*Scene, error)` and `diagram.Layout(*Scene)` are
-  render-independent; the Scene carries no attribute value.
+  render-independent; the Scene carries no attribute value. Superseded by specs/003-diagram-change-details FR-016: the image may contain attribute names, causes and, on request, non-sensitive values; it never contains a sensitive or masked value.
 - `terraform.Plan` gains an optional `Configuration`; all existing exported symbols keep their
   signatures.

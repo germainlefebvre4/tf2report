@@ -206,7 +206,7 @@ filtered := terraform.FilterByAction(
 
 ## pkg/diagram
 
-`diagram.Build(plan, diagram.Options) (*Scene, error)` selects the resources to draw, groups them in provider and module containers, resolves dependency edges and assigns icon families. `diagram.Layout(*Scene)` computes integer coordinates. The Scene has no attribute value and no rendering knowledge; it imports `pkg/terraform` only, and renderers consume it.
+`diagram.Build(plan, diagram.Options) (*Scene, error)` selects the resources to draw, groups them in provider and module containers, resolves dependency edges and assigns icon families. `diagram.Layout(*Scene)` computes integer coordinates. A Detail never holds a sensitive or masked value, and no value at all unless `Options.ShowValues` is set; the Scene has no rendering knowledge; it imports `pkg/terraform` only, and renderers consume it.
 
 ## pkg/report
 

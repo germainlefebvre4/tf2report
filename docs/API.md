@@ -175,7 +175,7 @@ Filters resource changes by action type.
 
 ## pkg/diagram
 
-`diagram.Build(plan, diagram.Options) (*Scene, error)` selects the resources to draw, groups them in provider and module containers, resolves dependency edges and assigns icon families. `diagram.Layout(*Scene)` computes integer coordinates. The Scene carries no attribute value and no rendering knowledge; it imports `pkg/terraform` only.
+`diagram.Build(plan, diagram.Options) (*Scene, error)` selects the resources to draw, groups them in provider and module containers, resolves dependency edges and assigns icon families. `diagram.Layout(*Scene)` computes integer coordinates. A Detail never holds a sensitive or masked value, and no value at all unless `Options.ShowValues` is set; the Scene carries no rendering knowledge; it imports `pkg/terraform` only.
 
 ## pkg/report
 

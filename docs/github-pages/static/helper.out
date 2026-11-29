@@ -13,6 +13,7 @@ Flags:
   -h, --help               help for tf2report
       --icons-dir string   directory of SVG icons for the svg format (read-only, not recursive)
   -p, --plan string        path to Terraform plan JSON file
+      --show-values        show previous and new values of non-sensitive attributes in svg tooltips (hidden by default)
   -t, --type strings       filter by resource type (can be specified multiple times)
   -v, --verbose            verbose output
       --version            version for tf2report

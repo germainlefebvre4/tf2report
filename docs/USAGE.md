@@ -22,6 +22,7 @@ tf2report --plan <path-to-plan.json>
 - `--type, -t <type>` - Filter by resource type (can be specified multiple times)
 - `--action, -a <action>` - Filter by action: `create`, `update`, `delete`, `replace`, or `no-op` (unchanged resources, drawn muted by the svg format)
 - `--icons-dir <dir>` - Directory of SVG icons used by the `svg` format only
+- `--show-values` - Show previous and new values of non-sensitive attributes in svg tooltips (off by default, flag only, ignored by other formats)
 - `--config <path>` - Path to configuration file (default: `./tf2report.yaml`)
 - `--verbose, -v` - Enable verbose output for debugging
 
@@ -80,8 +81,8 @@ What is drawn:
 
 Each resource gets an icon chosen along a chain: service family, provider family, category
 (`compute`, `network`, `storage`, `database`, `security`), then `generic`. The binary embeds six
-generic glyphs (the five categories and `generic`) and a selection of about 60 official AWS, Azure and
-Google Cloud service icons (see `pkg/report/icons/vendor/NOTICE.md`). Other service and provider icons come
+generic glyphs (the five categories and `generic`) and a selection of about 90 official AWS, Azure, Google
+Cloud and Kubernetes service icons (see `pkg/report/icons/vendor/NOTICE.md`). Other service and provider icons come
 from a user pack given with `--icons-dir <dir>`, which wins over the embedded ones:
 
 - One flat directory, read non-recursively; only `*.svg` files are used.
@@ -101,7 +102,9 @@ Limits:
 - A reference to a module output points to the module container, not to the producing resource.
 - Deleted resources have no arrows, because their relations are no longer in the configuration.
 - Data sources are never drawn. Arrows towards resources that are not drawn are omitted.
-- The diagram carries addresses, types, names, providers and statuses only, never attribute values.
+- The visible diagram carries no attribute value; tooltips carry attribute names and causes, and values only with `--show-values` (sensitive and secret-looking values are never shown).
+
+Tooltips: hover a resource to read its complete name and why it changes (attribute names and, for a replacement, the reason and the attributes that force it). No value is shown unless `--show-values` is given; values marked sensitive by the plan, or under a secret-looking name, are never shown. See `docs/OUTPUT_FORMATS.md` for the exact content and limits. A shared image reveals resource names and, with `--show-values`, plain values: review it before sharing.
 
 ### Filter by Resource Type
 
