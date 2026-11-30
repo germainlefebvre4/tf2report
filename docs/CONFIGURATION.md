@@ -54,6 +54,13 @@ verbosity: info
 - **Valid Values:** `markdown`, `text`, `json`, `svg`
 - **Description:** Format for the generated report. `TF2REPORT_OUTPUT_FORMAT=svg` selects the SVG diagram. There is no configuration key or environment variable for `--icons-dir` or `--show-values`; they are flags only.
 
+### `diagram_view`
+
+- **Type:** String
+- **Default:** `modules`
+- **Valid Values:** `modules` (group by provider and module), `architecture` (group by network, subnet and function)
+- **Description:** View of the SVG diagram, used with the `svg` format only. `TF2REPORT_DIAGRAM_VIEW=architecture` selects it from the environment; `--view` overrides both.
+
 ### `filters.resource_types`
 
 - **Type:** Array of strings

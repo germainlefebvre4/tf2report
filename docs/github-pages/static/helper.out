@@ -17,3 +17,4 @@ Flags:
   -t, --type strings       filter by resource type (can be specified multiple times)
   -v, --verbose            verbose output
       --version            version for tf2report
+      --view string        view of the svg diagram: modules (group by provider and module) or architecture (group by network and function)

@@ -19,6 +19,10 @@ tf2report --plan examples/sample-plan.json --format json --type aws_instance
 | `no-changes.json` | A plan where every resource is up to date |
 | `empty-config.json` | A plan for a configuration without any resource |
 | `svg-network.json` | A synthetic network plan with dependencies and every status, made for `--format svg` |
+| `arch-aws.json` | A synthetic AWS plan (VPC, subnets, load balancer, database, queue, DNS) made for `--format svg --view architecture` |
+| `arch-azure.json` | A synthetic Azure plan (virtual network, subnet, network interface, virtual machine) for the architecture view |
+| `arch-gcp.json` | A synthetic Google Cloud plan (network, subnetwork, instance, bucket, topic) for the architecture view |
+| `arch-modules.json` | A synthetic plan with a `network` module and an `app` module linked by module variables and outputs, for the architecture view |
 | `legacy-format-0.1.json` | The older plan format (`format_version` 0.1, Terraform 0.12) |
 
 Every file here is a copy of a fixture under `testdata/plans/`, and a test keeps both in sync and checks

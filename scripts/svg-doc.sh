@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Regenerate the example diagram used by the documentation from examples/svg-network.json.
-# Usage: scripts/svg-doc.sh [output-file]
+# Regenerate the example diagrams used by the documentation: the default view from
+# examples/svg-network.json and the architecture view from examples/arch-aws.json.
+# Usage: scripts/svg-doc.sh [output-file] [architecture-output-file]
 set -euo pipefail
 
 OUT="${1:-docs/github-pages/static/img/svg-network.svg}"
-mkdir -p "$(dirname "$OUT")"
+OUT_ARCH="${2:-docs/github-pages/static/img/svg-architecture.svg}"
+mkdir -p "$(dirname "$OUT")" "$(dirname "$OUT_ARCH")"
 go run ./cmd/tf2report --plan examples/svg-network.json --format svg > "$OUT"
+go run ./cmd/tf2report --plan examples/arch-aws.json --format svg --view architecture > "$OUT_ARCH"
