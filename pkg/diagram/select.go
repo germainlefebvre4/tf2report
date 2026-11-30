@@ -2,11 +2,22 @@ package diagram
 
 import "github.com/germainlefebvre4/tf2report/pkg/terraform"
 
+// hidesNoop reports whether no-op resources are left out: without an action
+// filter, except in the architecture view with no type filter, which draws the
+// whole infrastructure.
+func hidesNoop(opts Options) bool {
+	if opts.ActionFiltered {
+		return false
+	}
+	return !(opts.View == ViewArchitecture && !opts.TypeFiltered)
+}
+
 // Select returns the resource changes that are drawn as nodes.
 //
 // Data sources and `read` actions are never drawn. Without an action filter only
 // create, update, delete and replace are drawn; with an action filter everything
-// left in the (already filtered) plan is drawn, including no-op. Dependency
+// left in the (already filtered) plan is drawn, including no-op. The architecture
+// view with no filter at all draws no-op resources too (FR-017). Dependency
 // context is added later by Build.
 func Select(plan *terraform.Plan, opts Options) []terraform.ResourceChange {
 	var out []terraform.ResourceChange
@@ -14,7 +25,7 @@ func Select(plan *terraform.Plan, opts Options) []terraform.ResourceChange {
 		if !drawable(rc) {
 			continue
 		}
-		if !opts.ActionFiltered && rc.Change.GetPrimaryAction() == terraform.ActionNoOp {
+		if hidesNoop(opts) && rc.Change.GetPrimaryAction() == terraform.ActionNoOp {
 			continue
 		}
 		out = append(out, rc)

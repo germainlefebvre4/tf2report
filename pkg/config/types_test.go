@@ -16,6 +16,9 @@ func TestNewConfig_defaults(t *testing.T) {
 	if cfg.OutputFormat != "markdown" {
 		t.Errorf("OutputFormat = %q", cfg.OutputFormat)
 	}
+	if cfg.DiagramView != "modules" {
+		t.Errorf("DiagramView = %q", cfg.DiagramView)
+	}
 	if cfg.Verbosity != "info" {
 		t.Errorf("Verbosity = %q", cfg.Verbosity)
 	}

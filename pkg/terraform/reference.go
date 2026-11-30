@@ -15,6 +15,7 @@ const (
 type Reference struct {
 	Kind       ReferenceKind
 	ModuleCall string // set for RefModule
+	Output     string // set for RefModule when the reference names an output: module.C.out
 	Type       string // set for RefResource
 	Name       string // set for RefResource
 }
@@ -35,7 +36,11 @@ func ParseReference(s string) Reference {
 	switch {
 	case first == moduleKeyword:
 		if len(toks) >= 2 && toks[1].name != "" {
-			return Reference{Kind: RefModule, ModuleCall: toks[1].name}
+			ref := Reference{Kind: RefModule, ModuleCall: toks[1].name}
+			if len(toks) >= 3 {
+				ref.Output = toks[2].name
+			}
+			return ref
 		}
 	case first == "data":
 		return Reference{Kind: RefData}

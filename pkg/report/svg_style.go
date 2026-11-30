@@ -21,6 +21,8 @@ const (
 	colorProvider  = "#f6f8fa"
 	colorModule    = "#fbfcfd"
 	colorContainer = "#afb8c1"
+	colorGroup     = "#ffffff"
+	colorMuted     = "#6e7781"
 )
 
 // statusStyles is the single status table, indexed by diagram.Status. The legend

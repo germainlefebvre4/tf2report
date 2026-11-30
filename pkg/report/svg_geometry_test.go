@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"testing"
 
+	"github.com/germainlefebvre4/tf2report/pkg/diagram"
 	"github.com/germainlefebvre4/tf2report/pkg/terraform"
 )
 
@@ -43,18 +44,22 @@ func geometryFixtures(t *testing.T) []string {
 	return names
 }
 
-// TestSVG_GeometryIgnoresDetails pins SC-005: the visible diagram is the same with and without details.
+// TestSVG_GeometryIgnoresDetails pins SC-005: the visible diagram is the same with and without details,
+// in both views.
 func TestSVG_GeometryIgnoresDetails(t *testing.T) {
-	for _, name := range geometryFixtures(t) {
-		t.Run(name, func(t *testing.T) {
-			plan := loadRealPlan(t, name)
-			plain := stripDetails(renderSVG(t, withoutAttributeData(plan), SVGOptions{}))
-			if got := stripDetails(renderSVG(t, plan, SVGOptions{})); got != plain {
-				t.Errorf("document differs from the one without attribute data once titles are removed")
-			}
-			if got := stripDetails(renderSVG(t, plan, SVGOptions{ShowValues: true})); got != plain {
-				t.Errorf("document with ShowValues differs once titles are removed")
-			}
-		})
+	views := map[string]diagram.View{"modules": diagram.ViewModules, "architecture": diagram.ViewArchitecture}
+	for viewName, view := range views {
+		for _, name := range geometryFixtures(t) {
+			t.Run(viewName+"/"+name, func(t *testing.T) {
+				plan := loadRealPlan(t, name)
+				plain := stripDetails(renderSVG(t, withoutAttributeData(plan), SVGOptions{View: view}))
+				if got := stripDetails(renderSVG(t, plan, SVGOptions{View: view})); got != plain {
+					t.Errorf("document differs from the one without attribute data once titles are removed")
+				}
+				if got := stripDetails(renderSVG(t, plan, SVGOptions{View: view, ShowValues: true})); got != plain {
+					t.Errorf("document with ShowValues differs once titles are removed")
+				}
+			})
+		}
 	}
 }

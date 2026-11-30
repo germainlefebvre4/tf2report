@@ -20,6 +20,9 @@ type SVGOptions struct {
 	// the tooltips. Values marked sensitive or under a secret-looking name are
 	// never shown. Default off.
 	ShowValues bool
+	// View selects how resources are grouped: by provider and module (the
+	// default) or by network and function. See ParseView.
+	View diagram.View
 	// OnSkip, when set, is called for each icon file that is skipped. The
 	// formatter itself never writes to standard error.
 	OnSkip func(file, reason string)
@@ -46,6 +49,7 @@ func (f *SVGFormatter) Format(plan *terraform.Plan, _ *terraform.Summary, w io.W
 		TypeFiltered:   f.opts.TypeFiltered,
 		ActionFiltered: f.opts.ActionFiltered,
 		ShowValues:     f.opts.ShowValues,
+		View:           f.opts.View,
 	})
 	if err != nil {
 		return fmt.Errorf("failed to build diagram: %w", err)

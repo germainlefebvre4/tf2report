@@ -176,3 +176,41 @@ func TestKnownGap_ExtensionlessConfigFile(t *testing.T) {
 		t.Errorf("OutputFormat = %q, want text (the extensionless file is read as config)", cfg.OutputFormat)
 	}
 }
+
+func TestLoader_Load_diagramView(t *testing.T) {
+	t.Run("default is modules", func(t *testing.T) {
+		isolate(t)
+		cfg, err := NewLoader().Load("")
+		if err != nil {
+			t.Fatalf("Load: %v", err)
+		}
+		if cfg.DiagramView != "modules" {
+			t.Errorf("DiagramView = %q, want modules", cfg.DiagramView)
+		}
+	})
+
+	t.Run("file key", func(t *testing.T) {
+		workDir, _ := isolate(t)
+		writeFile(t, filepath.Join(workDir, "tf2report.yaml"), "diagram_view: architecture\n")
+		cfg, err := NewLoader().Load("")
+		if err != nil {
+			t.Fatalf("Load: %v", err)
+		}
+		if cfg.DiagramView != "architecture" {
+			t.Errorf("DiagramView = %q, want architecture", cfg.DiagramView)
+		}
+	})
+
+	t.Run("environment wins over the file", func(t *testing.T) {
+		workDir, _ := isolate(t)
+		writeFile(t, filepath.Join(workDir, "tf2report.yaml"), "diagram_view: modules\n")
+		t.Setenv("TF2REPORT_DIAGRAM_VIEW", "architecture")
+		cfg, err := NewLoader().Load("")
+		if err != nil {
+			t.Fatalf("Load: %v", err)
+		}
+		if cfg.DiagramView != "architecture" {
+			t.Errorf("DiagramView = %q, want architecture (environment over file)", cfg.DiagramView)
+		}
+	})
+}

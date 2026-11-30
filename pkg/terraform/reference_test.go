@@ -9,7 +9,9 @@ func TestParseReference(t *testing.T) {
 	}{
 		{"aws_subnet.a.id", Reference{Kind: RefResource, Type: "aws_subnet", Name: "a"}},
 		{"aws_subnet.a[0].id", Reference{Kind: RefResource, Type: "aws_subnet", Name: "a"}},
-		{"module.net.vpc_id", Reference{Kind: RefModule, ModuleCall: "net"}},
+		{"module.net.vpc_id", Reference{Kind: RefModule, ModuleCall: "net", Output: "vpc_id"}},
+		{"module.net.subnet_ids[0]", Reference{Kind: RefModule, ModuleCall: "net", Output: "subnet_ids"}},
+		{"module.net.out[0].attr", Reference{Kind: RefModule, ModuleCall: "net", Output: "out"}},
 		{"module.net", Reference{Kind: RefModule, ModuleCall: "net"}},
 		{"data.aws_ami.x.id", Reference{Kind: RefData}},
 		{"var.x", Reference{Kind: RefOther}},

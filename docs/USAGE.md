@@ -22,6 +22,7 @@ tf2report --plan <path-to-plan.json>
 - `--type, -t <type>` - Filter by resource type (can be specified multiple times)
 - `--action, -a <action>` - Filter by action: `create`, `update`, `delete`, `replace`, or `no-op` (unchanged resources, drawn muted by the svg format)
 - `--icons-dir <dir>` - Directory of SVG icons used by the `svg` format only
+- `--view <view>` - View of the svg diagram: `modules` (default, group by provider and module) or `architecture` (group by network, subnet and function); ignored by other formats. Also `diagram_view` and `TF2REPORT_DIAGRAM_VIEW`
 - `--show-values` - Show previous and new values of non-sensitive attributes in svg tooltips (off by default, flag only, ignored by other formats)
 - `--config <path>` - Path to configuration file (default: `./tf2report.yaml`)
 - `--verbose, -v` - Enable verbose output for debugging

@@ -14,6 +14,10 @@ const (
 // bounding box of the Scene. Provider containers are stacked alphabetically at
 // the origin. Layout is deterministic.
 func Layout(s *Scene) {
+	if s.View == ViewArchitecture {
+		layoutArchitecture(s)
+		return
+	}
 	y := 0
 	width := 0
 	for i, c := range s.Containers {

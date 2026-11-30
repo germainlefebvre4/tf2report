@@ -102,6 +102,9 @@ tf2report --plan terraform.tfplan.json --format json
 
 # SVG diagram
 tf2report --plan terraform.tfplan.json --format svg > diagram.svg
+
+# SVG diagram, architecture view (network, subnet, function)
+tf2report --plan terraform.tfplan.json --format svg --view architecture > architecture.svg
 ```
 
 ### SVG diagram
@@ -109,6 +112,8 @@ tf2report --plan terraform.tfplan.json --format svg > diagram.svg
 ![Example SVG diagram generated from examples/svg-network.json](docs/github-pages/static/img/svg-network.svg)
 
 Generated with `tf2report --plan examples/svg-network.json --format svg`.
+
+The `svg` format offers two views of the same plan: the classic view (default, `--view modules`) groups resources by provider and module; the architecture view (`--view architecture`) groups them by network, subnet and function.
 
 Each status is shown by color, symbol and border style, never by color alone:
 
@@ -130,10 +135,29 @@ What is drawn depends on the filters:
 
 Use `--icons-dir <dir>` to supply your own icons (see `docs/USAGE.md`).
 
+#### Architecture view
+
+Architecture view of `examples/arch-aws.json`, generated with `tf2report --plan examples/arch-aws.json --format svg --view architecture`:
+
+![Architecture view of examples/arch-aws.json](docs/github-pages/static/img/svg-architecture.svg)
+
+Use `--view architecture` (or `diagram_view: architecture`, or `TF2REPORT_DIAGRAM_VIEW=architecture`) to draw the infrastructure as an architecture instead of a provider and module tree. The default, `--view modules`, is unchanged.
+
+- Network resources (AWS VPC, Azure virtual network, GCP network) are containers; the resource is drawn in the header of its container, with its icon, status symbol and tooltip.
+- Subnets (AWS subnet, Azure subnet, GCP subnetwork) are drawn inside the network they reference, or alone when they reference none.
+- A resource that references one subnet is drawn in that subnet. One that references several subnets of the same network, or only the network, is drawn directly in the network. A resource that references a network interface, DB subnet group, mount target, private endpoint or similar attachment takes the container of that attachment (one level only).
+- Everything else is gathered in labeled groups, in this fixed order: Compute, Data, Storage, Networking, Security and identity, Messaging, Observability, Edge and DNS, Other. A group with no resource is not drawn.
+- The module of a resource never decides its container; it stays in the tooltip.
+- Relations are read from the plan configuration and followed through module variables and module outputs (up to 8 hops). Arrows that only repeat containment are not drawn.
+- With no filter the whole infrastructure is drawn, unchanged resources muted. A type or action filter draws only the matching resources; when a filter hides the network or subnet of a drawn resource, a dashed placeholder labeled with its address keeps the position.
+
+Limits of the architecture view: relations through `locals` are not followed; deleted resources have no network containment (the configuration holds nothing about them); the instances of a counted subnet count as several subnets of one network; Kubernetes resources are grouped by function only.
+
+
 Limits:
 
 - No isometric rendering and no PNG export: the output is one 2D SVG document.
-- A reference to a module output points to the module container, not to the producing resource.
+- In the default view, a reference to a module output points to the module container, not to the producing resource.
 - Deleted resources have no arrows, because their relations are no longer in the configuration.
 - Data sources are never drawn. Arrows towards resources that are not drawn are omitted.
 - The visible diagram carries no attribute value; tooltips carry attribute names and causes, and values only with `--show-values` (sensitive and secret-looking values are never shown).
@@ -183,6 +207,7 @@ tf2report
 - `--type, -t <type>` - Filter by resource type (repeatable)
 - `--action, -a <action>` - Filter by action: create, update, delete, replace, no-op (repeatable; `no-op` is meaningful for svg)
 - `--icons-dir <dir>` - Directory of SVG icons for the svg format (ignored for other formats)
+- `--view <view>` - View of the svg diagram: `modules` (default, group by provider and module) or `architecture` (group by network and function); ignored for other formats
 - `--show-values` - Show previous and new values of non-sensitive attributes in svg tooltips (off by default; ignored for other formats)
 - `--config <path>` - Configuration file path (default: ./tf2report.yaml)
 - `--verbose, -v` - Enable verbose output

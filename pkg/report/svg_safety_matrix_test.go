@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/germainlefebvre4/tf2report/pkg/diagram"
 	"github.com/germainlefebvre4/tf2report/pkg/terraform"
 )
 
@@ -31,6 +32,10 @@ func TestSVG_SafetyMatrix(t *testing.T) {
 		"hostile pack":                {IconsDir: testdataIcons("hostile")},
 		"show values":                 {ShowValues: true},
 		"show values + action filter": {ShowValues: true, ActionFiltered: true},
+		"architecture":                {View: diagram.ViewArchitecture},
+		"architecture + type filter":  {View: diagram.ViewArchitecture, TypeFiltered: true},
+		"architecture + show values":  {View: diagram.ViewArchitecture, ShowValues: true},
+		"architecture + hostile pack": {View: diagram.ViewArchitecture, IconsDir: testdataIcons("hostile")},
 	}
 	for _, name := range names {
 		values := attributeValues(t, name)

@@ -48,6 +48,11 @@ for f in testdata/plans/diagram/*.json; do
   b="$(basename "$f" .json)"
   render diagram "$b" "$f"
 done
+# Architecture view (--view architecture) of the plans written for it.
+for f in testdata/plans/diagram/arch-*.json; do
+  b="$(basename "$f" .json)"
+  render diagram-architecture "$b" "$f" --view architecture
+done
 for f in testdata/plans/diagram/aws-network.json testdata/plans/diagram/modules-context.json; do
   b="$(basename "$f" .json)"
   render diagram-filters "$b-create" "$f" --action create

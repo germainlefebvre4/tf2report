@@ -72,6 +72,14 @@ Directory of SVG icons for the `svg` format. Read-only and not recursive; ignore
 - A rejected file is skipped (listed with `--verbose`) and the next candidate is used.
 - A missing or unreadable directory is an error before any output. With a format other than `svg`, `--icons-dir` is ignored.
 
+#### `--view <view>`
+
+With the `svg` format, selects how resources are grouped: `modules` (default: by provider and module) or `architecture` (by network, subnet and function; see the Output Formats page for the grouping rules). Also available as the configuration key `diagram_view` and the environment variable `TF2REPORT_DIAGRAM_VIEW`; the flag wins over the environment, which wins over the file. An unknown value stops the tool before the plan is read. With a format other than `svg` it is ignored (a notice is printed with `--verbose`).
+
+```bash
+tf2report --plan terraform.tfplan.json --format svg --view architecture > architecture.svg
+```
+
 #### `--show-values`
 
 With the `svg` format, add the previous and new value of attributes that are neither sensitive nor secret-looking to the tooltips. Off by default; a flag only (no configuration key, no environment variable); ignored with other formats (a notice is printed with `--verbose`). Values marked sensitive by the plan or under a secret-looking name are never shown.

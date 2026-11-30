@@ -65,6 +65,18 @@ terraform_plan_path: /path/to/plan.json
 tf2report --plan /path/to/other-plan.json
 ```
 
+### `diagram_view`
+
+- **Type:** String
+- **Default:** `modules`
+- **Valid Values:** `modules`, `architecture`
+- **Description:** View of the SVG diagram: `modules` groups resources by provider and module, `architecture` groups them by network, subnet and function. Only used with the `svg` format. `TF2REPORT_DIAGRAM_VIEW=architecture` selects it from the environment; `--view` overrides both.
+
+**Example:**
+```yaml
+diagram_view: architecture
+```
+
 ### `output_format`
 
 - **Type:** String

@@ -134,19 +134,72 @@ func (r *renderer) writeContainers() {
 }
 
 func (r *renderer) writeContainer(c *diagram.Container) {
-	fill := colorProvider
-	if c.Kind == diagram.KindModule {
-		fill = colorModule
+	if r.scene.View == diagram.ViewArchitecture {
+		r.writeArchContainer(c)
+	} else {
+		fill := colorProvider
+		if c.Kind == diagram.KindModule {
+			fill = colorModule
+		}
+		label := truncate(c.Label, (c.W-16)/charWidth)
+		r.b.WriteString(`<g class="container ` + string(c.Kind) + `">` +
+			"<title>" + esc(containerTooltip(c)) + "</title>" +
+			`<rect x="` + itoa(r.ox+c.X) + `" y="` + itoa(r.oy+c.Y) + `" width="` + itoa(c.W) + `" height="` + itoa(c.H) +
+			`" rx="6" fill="` + fill + `" stroke="` + colorContainer + `" stroke-width="1"/>` +
+			`<text x="` + itoa(r.ox+c.X+8) + `" y="` + itoa(r.oy+c.Y+16) + `" font-weight="bold" fill="` + colorText + `">` +
+			esc(label) + `</text></g>` + "\n")
 	}
-	label := truncate(c.Label, (c.W-16)/charWidth)
-	r.b.WriteString(`<g class="container ` + string(c.Kind) + `">` +
-		"<title>" + esc(containerTooltip(c)) + "</title>" +
-		`<rect x="` + itoa(r.ox+c.X) + `" y="` + itoa(r.oy+c.Y) + `" width="` + itoa(c.W) + `" height="` + itoa(c.H) +
-		`" rx="6" fill="` + fill + `" stroke="` + colorContainer + `" stroke-width="1"/>` +
-		`<text x="` + itoa(r.ox+c.X+8) + `" y="` + itoa(r.oy+c.Y+16) + `" font-weight="bold" fill="` + colorText + `">` +
-		esc(label) + `</text></g>` + "\n")
 	for _, ch := range c.Children {
 		r.writeContainer(ch)
+	}
+}
+
+// writeArchContainer draws a container of the architecture view. A network or
+// subnet shows its resource in the header strip (drawn with the nodes) and carries
+// the tooltip of that resource; a group shows its label and its count; a
+// placeholder is dashed and muted, with its address as label and no status.
+func (r *renderer) writeArchContainer(c *diagram.Container) {
+	fill, dash := colorProvider, ""
+	class := string(c.Kind)
+	switch {
+	case c.Placeholder:
+		class, fill, dash = "placeholder", colorModule, "5 3"
+	case c.Kind == diagram.KindSubnet:
+		fill = colorModule
+	case c.Kind == diagram.KindGroup:
+		fill = colorGroup
+	}
+	stroke := colorContainer
+	if c.Placeholder {
+		stroke = colorMuted
+	}
+	rect := `<rect x="` + itoa(r.ox+c.X) + `" y="` + itoa(r.oy+c.Y) + `" width="` + itoa(c.W) + `" height="` + itoa(c.H) +
+		`" rx="6" fill="` + fill + `" stroke="` + stroke + `" stroke-width="1"`
+	if dash != "" {
+		rect += ` stroke-dasharray="` + dash + `"`
+	}
+	rect += `/>`
+	r.b.WriteString(`<g class="container ` + class + `"><title>` + esc(r.archTooltip(c)) + `</title>` + rect)
+	if c.Backing == nil {
+		label := c.Label
+		if c.Kind == diagram.KindGroup {
+			label += " (" + itoa(len(c.Nodes)) + ")"
+		}
+		r.b.WriteString(`<text x="` + itoa(r.ox+c.X+8) + `" y="` + itoa(r.oy+c.Y+16) + `" font-weight="bold" fill="` + colorText + `">` +
+			esc(truncate(label, (c.W-16)/charWidth)) + `</text>`)
+	}
+	r.b.WriteString("</g>\n")
+}
+
+// archTooltip is the tooltip of a container of the architecture view.
+func (r *renderer) archTooltip(c *diagram.Container) string {
+	switch {
+	case c.Backing != nil:
+		return nodeTooltip(c.Backing, r.scene.ShowValues)
+	case c.Kind == diagram.KindGroup:
+		return c.Label + "\n" + itoa(len(c.Nodes)) + " resources"
+	default:
+		return c.Label
 	}
 }
 

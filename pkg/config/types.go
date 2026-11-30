@@ -6,6 +6,7 @@ import "github.com/germainlefebvre4/tf2report/pkg/terraform"
 type Config struct {
 	TerraformPlanPath string  `mapstructure:"terraform_plan_path"`
 	OutputFormat      string  `mapstructure:"output_format"`
+	DiagramView       string  `mapstructure:"diagram_view"`
 	Filters           Filters `mapstructure:"filters"`
 	Verbosity         string  `mapstructure:"verbosity"`
 }
@@ -21,6 +22,7 @@ func NewConfig() *Config {
 	return &Config{
 		TerraformPlanPath: "terraform.tfplan.json",
 		OutputFormat:      "markdown",
+		DiagramView:       "modules",
 		Verbosity:         "info",
 		Filters: Filters{
 			ResourceTypes: []string{},

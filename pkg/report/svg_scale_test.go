@@ -7,6 +7,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/germainlefebvre4/tf2report/pkg/diagram"
 	"github.com/germainlefebvre4/tf2report/pkg/terraform"
 )
 
@@ -109,7 +110,8 @@ func TestScale_300ResourcesWithEdges(t *testing.T) {
 		{"cross product", crossProductPlan(10, 15), SVGOptions{}},
 		{"module chain", diagramScalePlan(300), SVGOptions{}},
 		{"type filter", filterType(diagramScalePlan(300), "aws_instance"), SVGOptions{TypeFiltered: true}},
-		{"action filter", filterAction(diagramScalePlan(300), terraform.ActionCreate, terraform.ActionNoOp), SVGOptions{ActionFiltered: true}},
+		{"action filter", filterAction(diagramScalePlan(300), terraform.ActionCreate, terraform.ActionNoOp),
+			SVGOptions{ActionFiltered: true}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -174,3 +176,57 @@ func TestScale_UpdateHeavy(t *testing.T) {
 }
 
 func xmlUnescape(s string) string { return html.UnescapeString(s) }
+
+// archScalePlan builds 300 resources: one network, 20 subnets, mixed kinds, with relations that go
+// through two module levels (a variable passed from the root to a module that passes it down).
+func archScalePlan() *terraform.Plan {
+	const subnets, total = 20, 300
+	plan := &terraform.Plan{FormatVersion: "1.2", Configuration: &terraform.Configuration{}}
+	add := func(addr, typ, name string, refs ...string) terraform.ConfigResource {
+		plan.ResourceChanges = append(plan.ResourceChanges, terraform.ResourceChange{
+			Address: addr, Mode: "managed", Type: typ, Name: name, ProviderName: "registry.terraform.io/hashicorp/aws",
+			Change: terraform.Change{Actions: []string{"create"}},
+		})
+		r := terraform.ConfigResource{Mode: "managed", Type: typ, Name: name}
+		if len(refs) > 0 {
+			list := make([]any, len(refs))
+			for i, s := range refs {
+				list[i] = s
+			}
+			r.Expressions = map[string]any{"x": map[string]any{"references": list}}
+		}
+		return r
+	}
+	root := &plan.Configuration.RootModule
+	root.Resources = append(root.Resources, add("aws_vpc.main", "aws_vpc", "main"))
+	for i := range subnets {
+		name := fmt.Sprintf("s%d", i)
+		root.Resources = append(root.Resources, add("aws_subnet."+name, "aws_subnet", name, "aws_vpc.main.id"))
+	}
+	kinds := []string{"aws_instance", "aws_s3_bucket", "aws_sqs_queue", "aws_iam_role", "aws_db_instance"}
+	inner := terraform.ConfigModule{}
+	for i := 0; len(plan.ResourceChanges) < total; i++ {
+		name := fmt.Sprintf("r%d", i)
+		typ := kinds[i%len(kinds)]
+		inner.Resources = append(inner.Resources, add("module.outer.module.inner."+typ+"."+name, typ, name, "var.subnet"))
+	}
+	calls := map[string]terraform.ModuleCall{}
+	calls["outer"] = terraform.ModuleCall{
+		Expressions: map[string]any{"subnet_id": map[string]any{"references": []any{"aws_subnet.s0.id"}}},
+		Module: terraform.ConfigModule{ModuleCalls: map[string]terraform.ModuleCall{"inner": {
+			Expressions: map[string]any{"subnet": map[string]any{"references": []any{"var.subnet_id"}}},
+			Module:      inner,
+		}}},
+	}
+	root.ModuleCalls = calls
+	return plan
+}
+
+// TestScale_ArchitectureView renders 300 resources in the architecture view within the budget.
+func TestScale_ArchitectureView(t *testing.T) {
+	plan := archScalePlan()
+	if n := len(plan.ResourceChanges); n != 300 {
+		t.Fatalf("plan has %d resources, want 300", n)
+	}
+	assertScale(t, plan, SVGOptions{View: diagram.ViewArchitecture})
+}

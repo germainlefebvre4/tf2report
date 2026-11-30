@@ -1,0 +1,237 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "resource_changes": [
+    {
+      "address": "google_compute_instance.vm",
+      "mode": "managed",
+      "type": "google_compute_instance",
+      "name": "vm",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-vm",
+          "secret": "SYNTHETIC-SECRET-vm"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "google_compute_network.vpc",
+      "mode": "managed",
+      "type": "google_compute_network",
+      "name": "vpc",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-vpc",
+          "secret": "SYNTHETIC-SECRET-vpc"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "google_compute_subnetwork.sub",
+      "mode": "managed",
+      "type": "google_compute_subnetwork",
+      "name": "sub",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-sub",
+          "secret": "SYNTHETIC-SECRET-sub"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "google_pubsub_topic.t",
+      "mode": "managed",
+      "type": "google_pubsub_topic",
+      "name": "t",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-t",
+          "secret": "SYNTHETIC-SECRET-t"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    },
+    {
+      "address": "google_service_account.sa",
+      "mode": "managed",
+      "type": "google_service_account",
+      "name": "sa",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "synthetic-plain-sa"
+        },
+        "after": {
+          "name": "synthetic-plain-sa"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "google_storage_bucket.b",
+      "mode": "managed",
+      "type": "google_storage_bucket",
+      "name": "b",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-b",
+          "secret": "SYNTHETIC-SECRET-b"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "google_compute_network.vpc",
+          "mode": "managed",
+          "type": "google_compute_network",
+          "name": "vpc",
+          "provider_config_key": "google",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            }
+          }
+        },
+        {
+          "address": "google_compute_subnetwork.sub",
+          "mode": "managed",
+          "type": "google_compute_subnetwork",
+          "name": "sub",
+          "provider_config_key": "google",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "google_compute_network.vpc.id",
+                "google_compute_network.vpc"
+              ]
+            }
+          }
+        },
+        {
+          "address": "google_compute_instance.vm",
+          "mode": "managed",
+          "type": "google_compute_instance",
+          "name": "vm",
+          "provider_config_key": "google",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "google_compute_subnetwork.sub.id",
+                "google_compute_subnetwork.sub"
+              ]
+            }
+          }
+        },
+        {
+          "address": "google_storage_bucket.b",
+          "mode": "managed",
+          "type": "google_storage_bucket",
+          "name": "b",
+          "provider_config_key": "google",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            }
+          }
+        },
+        {
+          "address": "google_pubsub_topic.t",
+          "mode": "managed",
+          "type": "google_pubsub_topic",
+          "name": "t",
+          "provider_config_key": "google",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            }
+          }
+        },
+        {
+          "address": "google_service_account.sa",
+          "mode": "managed",
+          "type": "google_service_account",
+          "name": "sa",
+          "provider_config_key": "google",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

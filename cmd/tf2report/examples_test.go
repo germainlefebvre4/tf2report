@@ -19,6 +19,10 @@ var exampleSources = map[string]string{
 	"no-changes.json":                    "terraform/no-changes.json",
 	"empty-config.json":                  "terraform/empty-config.json",
 	"svg-network.json":                   "diagram/aws-network.json",
+	"arch-aws.json":                      "diagram/arch-aws.json",
+	"arch-azure.json":                    "diagram/arch-azure.json",
+	"arch-gcp.json":                      "diagram/arch-gcp.json",
+	"arch-modules.json":                  "diagram/arch-modules.json",
 }
 
 func examplePath(t *testing.T, name string) string {

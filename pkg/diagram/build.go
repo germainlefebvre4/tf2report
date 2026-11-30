@@ -20,8 +20,11 @@ func Build(plan *terraform.Plan, opts Options) (*Scene, error) {
 		drawnSet[rc.Address] = true
 	}
 
-	relations := resolveRelations(plan.Configuration)
 	byConfig := indexByConfig(candidates)
+	if opts.View == ViewArchitecture {
+		return buildArchitectureScene(plan, opts, candidates, drawnSet), nil
+	}
+	relations := resolveRelations(plan.Configuration)
 	edges, context := resourceEdges(relations, byConfig, drawnSet, !opts.TypeFiltered && !opts.ActionFiltered)
 
 	nodes := make([]*Node, 0, len(drawn)+len(context))
@@ -42,6 +45,28 @@ func Build(plan *terraform.Plan, opts Options) (*Scene, error) {
 	scene.Edges = finalizeEdges(append(allEdges, moduleEdges(relations, byConfig, drawnSet, scene.Containers)...))
 	scene.Statuses = presentStatuses(nodes)
 	return scene, nil
+}
+
+// buildArchitectureScene builds the Scene of the architecture view: no dependency
+// context, relations resolved through module variables and outputs, containers
+// by network, subnet and functional group.
+func buildArchitectureScene(plan *terraform.Plan, opts Options, candidates []*Node, drawnSet map[string]bool) *Scene {
+	var nodes []*Node
+	for _, n := range candidates {
+		if drawnSet[n.Address] {
+			nodes = append(nodes, n)
+		}
+	}
+	sort.Slice(nodes, func(i, j int) bool { return nodes[i].Address < nodes[j].Address })
+	for i, n := range nodes {
+		n.ID = "n" + strconv.Itoa(i+1)
+	}
+	rels := resolveArchRelations(plan.Configuration)
+	scene := &Scene{Nodes: nodes, Empty: len(nodes) == 0, ShowValues: opts.ShowValues, View: ViewArchitecture}
+	scene.Containers = buildArchitecture(nodes, rels)
+	scene.Edges = archEdges(rels, indexByConfig(nodes), scene.Containers)
+	scene.Statuses = presentStatuses(nodes)
+	return scene
 }
 
 // candidateNodes makes a node for every managed resource instance of the plan,
