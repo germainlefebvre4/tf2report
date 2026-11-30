@@ -94,3 +94,32 @@ func TestSelect_ReplaceIsOneNode(t *testing.T) {
 type planType = terraform.Plan
 
 func itoa(i int) string { return strconv.Itoa(i) }
+
+func TestSelect_ArchitectureView(t *testing.T) {
+	const aws = "registry.terraform.io/hashicorp/aws"
+	data := rc("data.aws_ami.x", aws, "read")
+	data.Mode = "data"
+	plan := planOf(
+		rc("aws_a.c", aws, "create"),
+		rc("aws_a.n", aws, "no-op"),
+		rc("aws_a.read", aws, "read"),
+		data,
+	)
+	tests := []struct {
+		name string
+		opts Options
+		want []string
+	}{
+		{"architecture, no filter, keeps no-op", Options{View: ViewArchitecture}, []string{"aws_a.c", "aws_a.n"}},
+		{"architecture, type filter, same as default", Options{View: ViewArchitecture, TypeFiltered: true}, []string{"aws_a.c"}},
+		{"architecture, action filter keeps no-op", Options{View: ViewArchitecture, ActionFiltered: true}, []string{"aws_a.c", "aws_a.n"}},
+		{"modules, no filter unchanged", Options{View: ViewModules}, []string{"aws_a.c"}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := addresses(Select(plan, tt.opts)); !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("Select = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}

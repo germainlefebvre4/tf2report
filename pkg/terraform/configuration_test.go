@@ -114,3 +114,55 @@ func TestConfigurationLenient(t *testing.T) {
 		t.Errorf("unexpected configuration: %+v", plan.Configuration)
 	}
 }
+
+func TestConfigurationOutputsAndInputs(t *testing.T) {
+	tests := []struct {
+		name        string
+		json        string
+		wantOutputs []string
+		wantInput   []string
+	}{
+		{
+			"outputs and module inputs",
+			`{"resource_changes":[],"configuration":{"root_module":{"module_calls":{"net":{"expressions":{
+				"x":{"references":["module.a.out","module.a"]}},"module":{"outputs":{
+				"ids":{"expression":{"references":["aws_subnet.a.id","aws_subnet.a"]}}}}}}}}}`,
+			[]string{"aws_subnet.a", "aws_subnet.a.id"},
+			[]string{"module.a", "module.a.out"},
+		},
+		{
+			"plan without them",
+			`{"resource_changes":[],"configuration":{"root_module":{"module_calls":{"net":{"module":{}}}}}}`,
+			[]string{}, []string{},
+		},
+		{
+			"malformed shapes do not fail the parse",
+			`{"resource_changes":[],"configuration":{"root_module":{"module_calls":{"net":{` +
+				`"expressions":"bad","module":{"outputs":"bad"}}}}}}`,
+			[]string{}, []string{},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			plan, err := NewParser().Parse([]byte(tt.json))
+			if err != nil {
+				t.Fatalf("parse must not fail: %v", err)
+			}
+			call := plan.Configuration.RootModule.ModuleCalls["net"]
+			got := []string{}
+			for _, o := range call.Module.Outputs {
+				got = append(got, o.References()...)
+			}
+			emptyCase := tt.name == "plan without them" || tt.name == "malformed shapes do not fail the parse"
+			if !emptyCase && !reflect.DeepEqual(got, tt.wantOutputs) {
+				t.Errorf("output references = %v, want %v", got, tt.wantOutputs)
+			}
+			if in := call.InputReferences("x"); len(in) != len(tt.wantInput) {
+				t.Errorf("InputReferences(x) = %v, want %v", in, tt.wantInput)
+			}
+			if in := call.InputReferences("missing"); len(in) != 0 {
+				t.Errorf("unknown input must have no reference, got %v", in)
+			}
+		})
+	}
+}

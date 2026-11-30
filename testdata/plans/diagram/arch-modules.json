@@ -1,0 +1,422 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "resource_changes": [
+    {
+      "address": "module.app.aws_instance.loner",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "loner",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-loner",
+          "secret": "SYNTHETIC-SECRET-loner"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_instance.srv",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "srv",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-srv",
+          "secret": "SYNTHETIC-SECRET-srv"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_s3_bucket.cyc",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "cyc",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-cyc",
+          "secret": "SYNTHETIC-SECRET-cyc"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.network.aws_subnet.a",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "a",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-a",
+          "secret": "SYNTHETIC-SECRET-a"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      },
+      "module_address": "module.network"
+    },
+    {
+      "address": "module.network.aws_subnet.b",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "b",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-b",
+          "secret": "SYNTHETIC-SECRET-b"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      },
+      "module_address": "module.network"
+    },
+    {
+      "address": "module.network.aws_subnet.counted[0]",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "counted",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-counted",
+          "secret": "SYNTHETIC-SECRET-counted"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      },
+      "module_address": "module.network",
+      "index": 0
+    },
+    {
+      "address": "module.network.aws_subnet.counted[1]",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "counted",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-counted",
+          "secret": "SYNTHETIC-SECRET-counted"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      },
+      "module_address": "module.network",
+      "index": 1
+    },
+    {
+      "address": "module.network.aws_subnet.counted[2]",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "counted",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-counted",
+          "secret": "SYNTHETIC-SECRET-counted"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      },
+      "module_address": "module.network",
+      "index": 2
+    },
+    {
+      "address": "module.network.aws_vpc.main",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "synthetic-plain-main",
+          "secret": "SYNTHETIC-SECRET-main"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "secret": true
+        }
+      },
+      "module_address": "module.network"
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [],
+      "module_calls": {
+        "network": {
+          "source": "./modules/network",
+          "module": {
+            "resources": [
+              {
+                "address": "aws_vpc.main",
+                "mode": "managed",
+                "type": "aws_vpc",
+                "name": "main",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "x"
+                  }
+                }
+              },
+              {
+                "address": "aws_subnet.a",
+                "mode": "managed",
+                "type": "aws_subnet",
+                "name": "a",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "x"
+                  },
+                  "refs": {
+                    "references": [
+                      "aws_vpc.main.id",
+                      "aws_vpc.main"
+                    ]
+                  }
+                }
+              },
+              {
+                "address": "aws_subnet.b",
+                "mode": "managed",
+                "type": "aws_subnet",
+                "name": "b",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "x"
+                  },
+                  "refs": {
+                    "references": [
+                      "aws_vpc.main.id",
+                      "aws_vpc.main"
+                    ]
+                  }
+                }
+              },
+              {
+                "address": "aws_subnet.counted",
+                "mode": "managed",
+                "type": "aws_subnet",
+                "name": "counted",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "x"
+                  },
+                  "refs": {
+                    "references": [
+                      "aws_vpc.main.id",
+                      "aws_vpc.main"
+                    ]
+                  },
+                  "count": {
+                    "constant_value": 3
+                  }
+                }
+              }
+            ],
+            "outputs": {
+              "vpc_id": {
+                "expression": {
+                  "references": [
+                    "aws_vpc.main.id",
+                    "aws_vpc.main"
+                  ]
+                }
+              },
+              "subnet_ids": {
+                "expression": {
+                  "references": [
+                    "aws_subnet.a.id",
+                    "aws_subnet.a",
+                    "aws_subnet.b.id",
+                    "aws_subnet.b",
+                    "aws_subnet.counted"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "app": {
+          "source": "./modules/app",
+          "expressions": {
+            "subnet_id": {
+              "references": [
+                "module.network.subnet_ids",
+                "module.network"
+              ]
+            },
+            "x": {
+              "references": [
+                "module.app.loop"
+              ]
+            }
+          },
+          "module": {
+            "resources": [
+              {
+                "address": "aws_instance.srv",
+                "mode": "managed",
+                "type": "aws_instance",
+                "name": "srv",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "x"
+                  },
+                  "refs": {
+                    "references": [
+                      "var.subnet_id"
+                    ]
+                  }
+                }
+              },
+              {
+                "address": "aws_instance.loner",
+                "mode": "managed",
+                "type": "aws_instance",
+                "name": "loner",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "x"
+                  },
+                  "refs": {
+                    "references": [
+                      "local.x"
+                    ]
+                  }
+                }
+              },
+              {
+                "address": "aws_s3_bucket.cyc",
+                "mode": "managed",
+                "type": "aws_s3_bucket",
+                "name": "cyc",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "x"
+                  },
+                  "refs": {
+                    "references": [
+                      "var.x"
+                    ]
+                  }
+                }
+              }
+            ],
+            "variables": {
+              "subnet_id": {},
+              "x": {}
+            },
+            "outputs": {
+              "loop": {
+                "expression": {
+                  "references": [
+                    "var.x"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
