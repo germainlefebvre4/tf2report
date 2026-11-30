@@ -18,6 +18,7 @@ var (
 	actions       []string
 	verbose       bool
 	iconsDir      string
+	diagramView   string
 	showValues    bool
 	appVersion    = "dev"
 	buildTime     = "unknown"
@@ -46,6 +47,8 @@ func init() {
 	rootCmd.Flags().StringSliceVarP(&resourceTypes, "type", "t", []string{}, "filter by resource type (can be specified multiple times)")
 	rootCmd.Flags().StringSliceVarP(&actions, "action", "a", []string{}, "filter by action (create, update, delete, replace, no-op)")
 	rootCmd.Flags().StringVar(&iconsDir, "icons-dir", "", "directory of SVG icons for the svg format (read-only, not recursive)")
+	rootCmd.Flags().StringVar(&diagramView, "view", "",
+		"view of the svg diagram: modules (group by provider and module) or architecture (group by network and function)")
 	rootCmd.Flags().BoolVar(&showValues, "show-values", false,
 		"show previous and new values of non-sensitive attributes in svg tooltips (hidden by default)")
 	rootCmd.Flags().BoolVarP(&verbose, "verbose", "v", false, "verbose output")
@@ -72,8 +75,17 @@ func run(cmd *cobra.Command, args []string) error {
 	if len(actions) > 0 {
 		cfg.Filters.Actions = actions
 	}
+	if diagramView != "" {
+		cfg.DiagramView = diagramView
+	}
 	if verbose {
 		cfg.Verbosity = "debug"
+	}
+
+	// An unknown view stops the tool before the plan is read, whatever the format.
+	view, err := report.ParseView(cfg.DiagramView)
+	if err != nil {
+		return err
 	}
 
 	// Validate plan file path
@@ -126,7 +138,7 @@ func run(cmd *cobra.Command, args []string) error {
 	}
 
 	// Create formatter
-	formatter, err := newFormatter(format, cfg, svgFlags{iconsDir: iconsDir, showValues: showValues}, verbose, os.Stderr)
+	formatter, err := newFormatter(format, cfg, svgFlags{iconsDir: iconsDir, showValues: showValues, view: view}, verbose, os.Stderr)
 	if err != nil {
 		return err
 	}

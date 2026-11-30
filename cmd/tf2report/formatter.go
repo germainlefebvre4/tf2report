@@ -5,6 +5,7 @@ import (
 	"io"
 
 	"github.com/germainlefebvre4/tf2report/pkg/config"
+	"github.com/germainlefebvre4/tf2report/pkg/diagram"
 	"github.com/germainlefebvre4/tf2report/pkg/report"
 )
 
@@ -12,6 +13,7 @@ import (
 type svgFlags struct {
 	iconsDir   string
 	showValues bool // flag only: never read from the configuration or the environment
+	view       diagram.View
 }
 
 // newFormatter builds the formatter for the resolved format. The svg format needs
@@ -28,12 +30,16 @@ func newFormatter(format report.Format, cfg *config.Config, flags svgFlags, verb
 			if flags.showValues {
 				_, _ = fmt.Fprintln(stderr, "--show-values is ignored: it only applies to the svg format")
 			}
+			if flags.view == diagram.ViewArchitecture {
+				_, _ = fmt.Fprintln(stderr, "--view is ignored: it only applies to the svg format")
+			}
 		}
 		return report.NewFormatter(format)
 	}
 	opts := report.SVGOptions{
 		IconsDir:       flags.iconsDir,
 		ShowValues:     flags.showValues,
+		View:           flags.view,
 		TypeFiltered:   len(cfg.Filters.ResourceTypes) > 0,
 		ActionFiltered: len(cfg.Filters.Actions) > 0,
 	}

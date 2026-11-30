@@ -14,13 +14,34 @@ type Configuration struct {
 
 // ConfigModule is a module body of the configuration.
 type ConfigModule struct {
-	Resources   []ConfigResource      `json:"resources"`
-	ModuleCalls map[string]ModuleCall `json:"module_calls"`
+	Resources   []ConfigResource        `json:"resources"`
+	ModuleCalls map[string]ModuleCall   `json:"module_calls"`
+	Outputs     map[string]ConfigOutput `json:"outputs"`
 }
 
-// ModuleCall is a call to a child module; only its nested body is read.
+// ConfigOutput is an output of a module body; only the references of its
+// expression are read.
+type ConfigOutput struct {
+	Expression any `json:"expression"`
+}
+
+// References returns the reference strings of the output expression, without
+// duplicates, in lexical order.
+func (o ConfigOutput) References() []string {
+	return sortedReferences(o.Expression)
+}
+
+// ModuleCall is a call to a child module: its nested body, and the expressions
+// given to its input variables.
 type ModuleCall struct {
-	Module ConfigModule `json:"module"`
+	Module      ConfigModule   `json:"module"`
+	Expressions map[string]any `json:"expressions"`
+}
+
+// InputReferences returns the reference strings of the input expression named
+// name, without duplicates, in lexical order. An unknown input has none.
+func (m ModuleCall) InputReferences(name string) []string {
+	return sortedReferences(m.Expressions[name])
 }
 
 // ConfigResource is a resource block of the configuration. Address is index-free
@@ -89,4 +110,16 @@ func collectReferences(v any, seen map[string]bool) {
 			collectReferences(child, seen)
 		}
 	}
+}
+
+// sortedReferences gathers the references of one expression value.
+func sortedReferences(v any) []string {
+	seen := make(map[string]bool)
+	collectReferences(v, seen)
+	out := make([]string, 0, len(seen))
+	for s := range seen {
+		out = append(out, s)
+	}
+	sort.Strings(out)
+	return out
 }

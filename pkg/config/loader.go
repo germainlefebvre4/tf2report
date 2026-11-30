@@ -75,6 +75,7 @@ func (l *Loader) loadConfigFile(path string) error {
 func (l *Loader) setDefaults() {
 	l.v.SetDefault("terraform_plan_path", "terraform.tfplan.json")
 	l.v.SetDefault("output_format", "markdown")
+	l.v.SetDefault("diagram_view", "modules")
 	l.v.SetDefault("verbosity", "info")
 	l.v.SetDefault("filters.resource_types", []string{})
 	l.v.SetDefault("filters.actions", []string{})
