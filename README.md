@@ -12,6 +12,7 @@ Summarize Terraform plan changes into human-readable reports.
 - Extract and summarize resource changes
 - Multiple output formats: Markdown, plain text, JSON, SVG diagram
 - SVG architecture diagram with provider and module containers, dependency arrows, status legend and official AWS, Azure, Google Cloud and Kubernetes icons
+- Isometric style of the SVG diagram (`--style isometric`): the architecture drawn as slabs and blocks, with right-angle arrows
 - Tooltips on the diagram explain why a resource changes (changed attributes, replacement reason); values are hidden unless `--show-values` is given, and sensitive values are never shown
 - Filter by resource type and change action
 - Configuration file support
@@ -105,6 +106,9 @@ tf2report --plan terraform.tfplan.json --format svg > diagram.svg
 
 # SVG diagram, architecture view (network, subnet, function)
 tf2report --plan terraform.tfplan.json --format svg --view architecture > architecture.svg
+
+# SVG diagram, isometric style (uses the architecture view)
+tf2report --plan terraform.tfplan.json --format svg --style isometric > isometric.svg
 ```
 
 ### SVG diagram
@@ -154,9 +158,31 @@ Use `--view architecture` (or `diagram_view: architecture`, or `TF2REPORT_DIAGRA
 Limits of the architecture view: relations through `locals` are not followed; deleted resources have no network containment (the configuration holds nothing about them); the instances of a counted subnet count as several subnets of one network; Kubernetes resources are grouped by function only.
 
 
+#### Isometric style
+
+Isometric style of `examples/arch-aws.json`, generated with `tf2report --plan examples/arch-aws.json --format svg --style isometric`:
+
+![Isometric style of examples/arch-aws.json](docs/github-pages/static/img/svg-isometric.svg)
+
+Use `--style isometric` (or `diagram_style: isometric`, or `TF2REPORT_DIAGRAM_STYLE=isometric`) to draw the architecture as an isometric scene. Containers are slabs (a subnet is stacked on its network), resources are blocks with their icon on the top face, status keeps its color, symbol and border style, and arrows follow the floor grid with right-angle turns. The style needs the architecture view: it selects it, and `--view modules` with it is an error. The default, `--style flat`, is unchanged.
+
+| Flag | Key | Default | Accepted |
+|------|-----|---------|----------|
+| `--style` | `diagram_style` | `flat` | `flat`, `isometric` |
+| `--grid` | `diagram_grid` | `true` | `true`, `false` |
+| `--labels` | `diagram_labels` | `true` | `true`, `false` |
+| `--arrow-width` | `diagram_arrow_width` | `2` | 1 to 6 |
+| `--width` | `diagram_width` | `0` (computed) | 0, or 320 to 20000 |
+| `--height` | `diagram_height` | `0` (computed) | 0, or 320 to 20000 |
+| `--background` | `diagram_background` | `light` | `transparent`, `light`, `dark` |
+
+Each key has a variable `TF2REPORT_DIAGRAM_<KEY>` (for example `TF2REPORT_DIAGRAM_ARROW_WIDTH`); a flag wins over the environment, which wins over the file.
+
+Readability rules: text is never drawn below 10 px at the requested size, and when the requested `--width` or `--height` would shrink it below that, or when the image is larger than 6000 px on a side, a warning is written to the error output and the image is still produced. For a large plan, filter with `--type` or `--action`, or use `--style flat`. The scene is drawn by tf2report with plain SVG shapes; the icons keep the licences described in `pkg/report/icons/vendor/NOTICE.md`.
+
 Limits:
 
-- No isometric rendering and no PNG export: the output is one 2D SVG document.
+- No PNG export: the output is one SVG document.
 - In the default view, a reference to a module output points to the module container, not to the producing resource.
 - Deleted resources have no arrows, because their relations are no longer in the configuration.
 - Data sources are never drawn. Arrows towards resources that are not drawn are omitted.
@@ -208,6 +234,8 @@ tf2report
 - `--action, -a <action>` - Filter by action: create, update, delete, replace, no-op (repeatable; `no-op` is meaningful for svg)
 - `--icons-dir <dir>` - Directory of SVG icons for the svg format (ignored for other formats)
 - `--view <view>` - View of the svg diagram: `modules` (default, group by provider and module) or `architecture` (group by network and function); ignored for other formats
+- `--style <style>` - Style of the svg diagram: `flat` (default) or `isometric` (uses the architecture view); ignored for other formats
+- `--grid`, `--labels`, `--arrow-width <1-6>`, `--width <px>`, `--height <px>`, `--background <transparent|light|dark>` - Options of the isometric style (see above); ignored otherwise
 - `--show-values` - Show previous and new values of non-sensitive attributes in svg tooltips (off by default; ignored for other formats)
 - `--config <path>` - Configuration file path (default: ./tf2report.yaml)
 - `--verbose, -v` - Enable verbose output

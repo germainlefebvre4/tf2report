@@ -36,6 +36,12 @@ func TestSVG_SafetyMatrix(t *testing.T) {
 		"architecture + type filter":  {View: diagram.ViewArchitecture, TypeFiltered: true},
 		"architecture + show values":  {View: diagram.ViewArchitecture, ShowValues: true},
 		"architecture + hostile pack": {View: diagram.ViewArchitecture, IconsDir: testdataIcons("hostile")},
+		"isometric":                   {Style: StyleIsometric},
+		"isometric + type filter":     {Style: StyleIsometric, TypeFiltered: true},
+		"isometric + show values":     {Style: StyleIsometric, ShowValues: true},
+		"isometric + hostile pack":    {Style: StyleIsometric, IconsDir: testdataIcons("hostile")},
+		"isometric + dark background": {Style: StyleIsometric, Iso: isoWith(func(o *IsoOptions) { o.Background = BackgroundDark })},
+		"isometric + transparent":     {Style: StyleIsometric, Iso: isoWith(func(o *IsoOptions) { o.Background = BackgroundTransparent })},
 	}
 	for _, name := range names {
 		values := attributeValues(t, name)

@@ -80,6 +80,31 @@ With the `svg` format, selects how resources are grouped: `modules` (default: by
 tf2report --plan terraform.tfplan.json --format svg --view architecture > architecture.svg
 ```
 
+#### `--style <style>`
+
+With the `svg` format, selects the style of the diagram: `flat` (default) or `isometric` (slabs and blocks with right-angle arrows, see the Output Formats page). The isometric style is built on the architecture view: it selects that view, and combining it with `--view modules` stops the tool before the plan is read. Also available as the configuration key `diagram_style` and the environment variable `TF2REPORT_DIAGRAM_STYLE`; the flag wins over the environment, which wins over the file.
+
+```bash
+tf2report --plan terraform.tfplan.json --format svg --style isometric > isometric.svg
+```
+
+#### Options of the isometric style
+
+| Flag | Default | Accepted | Key and variable |
+|------|---------|----------|------------------|
+| `--grid` | `true` | `true`, `false` | `diagram_grid`, `TF2REPORT_DIAGRAM_GRID` |
+| `--labels` | `true` | `true`, `false` | `diagram_labels`, `TF2REPORT_DIAGRAM_LABELS` |
+| `--arrow-width` | `2` | 1 to 6 | `diagram_arrow_width`, `TF2REPORT_DIAGRAM_ARROW_WIDTH` |
+| `--width` | `0` (computed) | 0, or 320 to 20000 | `diagram_width`, `TF2REPORT_DIAGRAM_WIDTH` |
+| `--height` | `0` (computed) | 0, or 320 to 20000 | `diagram_height`, `TF2REPORT_DIAGRAM_HEIGHT` |
+| `--background` | `light` | `transparent`, `light`, `dark` | `diagram_background`, `TF2REPORT_DIAGRAM_BACKGROUND` |
+
+An invalid value stops the tool before the plan is read. With another format, or with `--style flat`, these options are ignored (a notice is printed with `--verbose`).
+
+```bash
+tf2report --plan terraform.tfplan.json --format svg --style isometric --background dark --width 1600 > isometric-dark.svg
+```
+
 #### `--show-values`
 
 With the `svg` format, add the previous and new value of attributes that are neither sensitive nor secret-looking to the tooltips. Off by default; a flag only (no configuration key, no environment variable); ignored with other formats (a notice is printed with `--verbose`). Values marked sensitive by the plan or under a secret-looking name are never shown.
@@ -243,7 +268,7 @@ Each status is shown by color, symbol and border style, never by color alone:
 
 Limits:
 
-- No isometric rendering and no PNG export: the output is one 2D SVG document.
+- No PNG export: the output is one SVG document.
 - A reference to a module output points to the module container, not to the producing resource.
 - Deleted resources have no arrows, because their relations are no longer in the configuration.
 - Data sources are never drawn. Arrows towards resources that are not drawn are omitted.

@@ -223,9 +223,52 @@ Architecture view of `examples/arch-aws.json`, generated with `tf2report --plan 
 
 Limits of the architecture view: relations through `locals` are not followed; deleted resources have no network containment (the configuration holds nothing about them); the instances of a counted subnet count as several subnets of one network; Kubernetes resources are grouped by function only.
 
+### Isometric style
+
+Isometric rendering of `examples/arch-aws.json`, generated with `tf2report --plan examples/arch-aws.json --format svg --style isometric`:
+
+![Isometric style of examples/arch-aws.json](github-pages/static/img/svg-isometric.svg)
+
+Use `--style isometric` (or `diagram_style: isometric`, or `TF2REPORT_DIAGRAM_STYLE=isometric`) to draw the architecture as an isometric scene, in the manner of Cloudcraft. The default, `--style flat`, is unchanged. The scene is a drawing made by tf2report with plain SVG shapes: it is not an export of any third-party tool, and the icons keep their usual licences.
+
+- The style is built on the architecture view. Without `--view` it selects that view; with `--view modules` (given as a flag, a key or a variable) the tool stops with an error before the plan is read.
+- Containers are slabs. A network is a large slab, a subnet is a slab stacked on it, and each group of resources (Compute, Data, Storage and so on) is a slab of its own. The name of a slab is written along its front-left edge, followed by the status symbol of its resource.
+- Each resource is a block standing on its slab, with its icon on the top face and a short label under it. The full name stays in the tooltip.
+- Status is shown by color, symbol and border style, as in the flat styles: `+` solid green, `~` dashed orange, `-` dotted red, `-/+` dash-dot purple, and a muted grey block for unchanged resources.
+- Arrows follow the floor grid with right-angle turns and leave and enter a block by its stem. An arrow never crosses a label or a block. In a dense plan arrows can cross each other.
+- The geometry uses whole pixels and the output is deterministic: the same plan gives the same bytes.
+- Tooltips, `--icons-dir`, `--show-values`, `--type`, `--action` and the placeholders of hidden containers behave as in the architecture view.
+
+Options of the isometric style:
+
+| Flag | Key | Variable | Default | Accepted | Effect |
+|------|-----|----------|---------|----------|--------|
+| `--style` | `diagram_style` | `TF2REPORT_DIAGRAM_STYLE` | `flat` | `flat`, `isometric` | Style of the svg diagram |
+| `--grid` | `diagram_grid` | `TF2REPORT_DIAGRAM_GRID` | `true` | `true`, `false` | Draw the floor grid |
+| `--labels` | `diagram_labels` | `TF2REPORT_DIAGRAM_LABELS` | `true` | `true`, `false` | Draw the label of each resource (names stay in tooltips) |
+| `--arrow-width` | `diagram_arrow_width` | `TF2REPORT_DIAGRAM_ARROW_WIDTH` | `2` | 1 to 6 | Arrow thickness in pixels |
+| `--width` | `diagram_width` | `TF2REPORT_DIAGRAM_WIDTH` | `0` | 0, or 320 to 20000 | Width of the image in pixels; 0 is computed |
+| `--height` | `diagram_height` | `TF2REPORT_DIAGRAM_HEIGHT` | `0` | 0, or 320 to 20000 | Height of the image in pixels; 0 is computed |
+| `--background` | `diagram_background` | `TF2REPORT_DIAGRAM_BACKGROUND` | `light` | `transparent`, `light`, `dark` | Background of the image |
+
+A flag wins over the environment, which wins over the file. An invalid value stops the tool before the plan is read and the message names the option, the value and the accepted values. With a format other than `svg`, or with `--style flat`, the options are ignored (a notice is printed with `--verbose`).
+
+Size rules:
+
+- With neither `--width` nor `--height`, the image has its natural size, computed from the content.
+- With one of them, the other follows the aspect ratio. With both, the drawing keeps its ratio and is centered in the image.
+- The `transparent` background draws no page color; it uses the light palette and a thin white halo around every text so that the text stays readable on a dark page. `dark` uses a dark palette.
+
+Warnings, written to the error output and never to the image:
+
+- `isometric image: text is smaller than 10 px at the requested size (scale 0.45); use a larger --width or filter resources with --type or --action`
+- `isometric image: 7000 px wide, above the comfortable 6000 px; use --type, --action or --style flat to reduce it` (the same for the height)
+
+The image is still produced when a warning is printed. For a plan of many resources, filter with `--type` or `--action`, or use `--style flat`.
+
 ### Limits
 
-- No isometric rendering and no PNG export: the output is one 2D SVG document.
+- No PNG export: the output is one SVG document.
 - In the default view, a reference to a module output points to the module container, not to the producing resource (the architecture view resolves it to the producing resource).
 - Deleted resources have no arrows, because their relations are no longer in the configuration.
 - Data sources are never drawn. Arrows towards resources that are not drawn are omitted.

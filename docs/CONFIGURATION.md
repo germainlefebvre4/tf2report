@@ -61,6 +61,42 @@ verbosity: info
 - **Valid Values:** `modules` (group by provider and module), `architecture` (group by network, subnet and function)
 - **Description:** View of the SVG diagram, used with the `svg` format only. `TF2REPORT_DIAGRAM_VIEW=architecture` selects it from the environment; `--view` overrides both.
 
+### `diagram_style`
+
+- **Type:** String
+- **Default:** `flat`
+- **Valid Values:** `flat`, `isometric`
+- **Description:** Style of the SVG diagram, used with the `svg` format only. `isometric` is built on the architecture view and is an error with `diagram_view: modules` set explicitly. `TF2REPORT_DIAGRAM_STYLE=isometric` selects it from the environment; `--style` overrides both.
+
+### `diagram_grid`, `diagram_labels`
+
+- **Type:** Boolean
+- **Default:** `true`
+- **Description:** Draw the floor grid and the resource labels of the isometric style. `TF2REPORT_DIAGRAM_GRID` and `TF2REPORT_DIAGRAM_LABELS`; `--grid` and `--labels` override them.
+
+### `diagram_arrow_width`
+
+- **Type:** Integer
+- **Default:** `2`
+- **Valid Values:** 1 to 6
+- **Description:** Arrow thickness in pixels of the isometric style. `TF2REPORT_DIAGRAM_ARROW_WIDTH`; `--arrow-width` overrides it.
+
+### `diagram_width`, `diagram_height`
+
+- **Type:** Integer
+- **Default:** `0` (computed from the content)
+- **Valid Values:** 0, or 320 to 20000
+- **Description:** Size in pixels of the isometric image. With one of them the other follows the aspect ratio. `TF2REPORT_DIAGRAM_WIDTH` and `TF2REPORT_DIAGRAM_HEIGHT`; `--width` and `--height` override them.
+
+### `diagram_background`
+
+- **Type:** String
+- **Default:** `light`
+- **Valid Values:** `transparent`, `light`, `dark`
+- **Description:** Background of the isometric image. `TF2REPORT_DIAGRAM_BACKGROUND`; `--background` overrides it.
+
+Precedence for all the keys above: command-line flag, then environment variable, then configuration file, then default. An invalid value stops the tool before the plan is read.
+
 ### `filters.resource_types`
 
 - **Type:** Array of strings

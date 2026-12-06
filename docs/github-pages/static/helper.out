@@ -7,14 +7,21 @@ Usage:
   tf2report [flags]
 
 Flags:
-  -a, --action strings     filter by action (create, update, delete, replace, no-op)
-      --config string      config file path (default: ./tf2report.yaml)
-  -f, --format string      output format (markdown, text, json, svg)
-  -h, --help               help for tf2report
-      --icons-dir string   directory of SVG icons for the svg format (read-only, not recursive)
-  -p, --plan string        path to Terraform plan JSON file
-      --show-values        show previous and new values of non-sensitive attributes in svg tooltips (hidden by default)
-  -t, --type strings       filter by resource type (can be specified multiple times)
-  -v, --verbose            verbose output
-      --version            version for tf2report
-      --view string        view of the svg diagram: modules (group by provider and module) or architecture (group by network and function)
+  -a, --action strings      filter by action (create, update, delete, replace, no-op)
+      --arrow-width int     arrow thickness in pixels of the isometric style (1 to 6) (default 2)
+      --background string   background of the isometric image: transparent, light or dark (default light)
+      --config string       config file path (default: ./tf2report.yaml)
+  -f, --format string       output format (markdown, text, json, svg)
+      --grid                show the floor grid of the isometric style (default true)
+      --height int          height in pixels of the isometric image (0, or 320 to 20000; 0 is computed)
+  -h, --help                help for tf2report
+      --icons-dir string    directory of SVG icons for the svg format (read-only, not recursive)
+      --labels              show the resource labels of the isometric style (names stay in tooltips) (default true)
+  -p, --plan string         path to Terraform plan JSON file
+      --show-values         show previous and new values of non-sensitive attributes in svg tooltips (hidden by default)
+      --style string        style of the svg diagram: flat or isometric (isometric uses the architecture view)
+  -t, --type strings        filter by resource type (can be specified multiple times)
+  -v, --verbose             verbose output
+      --version             version for tf2report
+      --view string         view of the svg diagram: modules (group by provider and module) or architecture (group by network and function)
+      --width int           width in pixels of the isometric image (0, or 320 to 20000; 0 is computed)

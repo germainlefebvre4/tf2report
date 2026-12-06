@@ -23,6 +23,11 @@ tf2report --plan <path-to-plan.json>
 - `--action, -a <action>` - Filter by action: `create`, `update`, `delete`, `replace`, or `no-op` (unchanged resources, drawn muted by the svg format)
 - `--icons-dir <dir>` - Directory of SVG icons used by the `svg` format only
 - `--view <view>` - View of the svg diagram: `modules` (default, group by provider and module) or `architecture` (group by network, subnet and function); ignored by other formats. Also `diagram_view` and `TF2REPORT_DIAGRAM_VIEW`
+- `--style <style>` - Style of the svg diagram: `flat` (default) or `isometric` (built on the architecture view); ignored by other formats. Also `diagram_style` and `TF2REPORT_DIAGRAM_STYLE`
+- `--grid`, `--labels` - Show the floor grid and the resource labels of the isometric style (both on by default; `--grid=false` turns one off)
+- `--arrow-width <1-6>` - Arrow thickness in pixels of the isometric style (default 2)
+- `--width <px>`, `--height <px>` - Size of the isometric image: 0 (computed, default) or 320 to 20000
+- `--background <name>` - Background of the isometric image: `transparent`, `light` (default) or `dark`
 - `--show-values` - Show previous and new values of non-sensitive attributes in svg tooltips (off by default, flag only, ignored by other formats)
 - `--config <path>` - Path to configuration file (default: `./tf2report.yaml`)
 - `--verbose, -v` - Enable verbose output for debugging
@@ -99,7 +104,7 @@ from a user pack given with `--icons-dir <dir>`, which wins over the embedded on
 
 Limits:
 
-- No isometric rendering and no PNG export: the output is one 2D SVG document.
+- No PNG export: the output is one SVG document.
 - A reference to a module output points to the module container, not to the producing resource.
 - Deleted resources have no arrows, because their relations are no longer in the configuration.
 - Data sources are never drawn. Arrows towards resources that are not drawn are omitted.

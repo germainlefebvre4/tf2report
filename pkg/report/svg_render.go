@@ -193,9 +193,15 @@ func (r *renderer) writeArchContainer(c *diagram.Container) {
 
 // archTooltip is the tooltip of a container of the architecture view.
 func (r *renderer) archTooltip(c *diagram.Container) string {
+	return archTooltipText(c, r.scene.ShowValues)
+}
+
+// archTooltipText is shared by the flat and the isometric renderers, so that a
+// container has the same tooltip in both.
+func archTooltipText(c *diagram.Container, showValues bool) string {
 	switch {
 	case c.Backing != nil:
-		return nodeTooltip(c.Backing, r.scene.ShowValues)
+		return nodeTooltip(c.Backing, showValues)
 	case c.Kind == diagram.KindGroup:
 		return c.Label + "\n" + itoa(len(c.Nodes)) + " resources"
 	default:

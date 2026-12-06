@@ -9,6 +9,22 @@ type Config struct {
 	DiagramView       string  `mapstructure:"diagram_view"`
 	Filters           Filters `mapstructure:"filters"`
 	Verbosity         string  `mapstructure:"verbosity"`
+
+	// Isometric style of the svg diagram. Plain strings, ints and bools: the
+	// accepted values are checked by pkg/report, so that pkg/config stays free of it.
+	DiagramStyle      string `mapstructure:"diagram_style"`
+	DiagramGrid       bool   `mapstructure:"diagram_grid"`
+	DiagramLabels     bool   `mapstructure:"diagram_labels"`
+	DiagramArrowWidth int    `mapstructure:"diagram_arrow_width"`
+	DiagramWidth      int    `mapstructure:"diagram_width"`
+	DiagramHeight     int    `mapstructure:"diagram_height"`
+	DiagramBackground string `mapstructure:"diagram_background"`
+
+	// DiagramViewSet is true when the view was given explicitly, in the
+	// configuration file or in TF2REPORT_DIAGRAM_VIEW (the command line sets it
+	// too). It is computed, not read from a key: the default view is "modules",
+	// so the resolved value alone cannot tell a default from a choice.
+	DiagramViewSet bool `mapstructure:"-"`
 }
 
 // Filters contains filtering options for resources.
@@ -24,6 +40,11 @@ func NewConfig() *Config {
 		OutputFormat:      "markdown",
 		DiagramView:       "modules",
 		Verbosity:         "info",
+		DiagramStyle:      "flat",
+		DiagramGrid:       true,
+		DiagramLabels:     true,
+		DiagramArrowWidth: 2,
+		DiagramBackground: "light",
 		Filters: Filters{
 			ResourceTypes: []string{},
 			Actions:       []string{},

@@ -11,5 +11,8 @@ and are used under the terms published with each icon set:
   a choice of Apache-2.0 or CC-BY-4.0, copyright The Kubernetes Authors; used here under CC-BY-4.0 with
   this attribution; the files were simplified: editor metadata removed, numbers rounded to 3 decimals)
 
+The isometric style (`--style isometric`) draws its slabs and blocks with plain SVG shapes written by
+tf2report; no third-party artwork is used for them and the icons above are placed on the blocks unchanged.
+
 They are generated, not edited by hand: run `scripts/build-icons.py` on the downloaded packs.
 The original generic glyphs of tf2report live in `../` and are unrelated to these files.
