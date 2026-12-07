@@ -7,6 +7,20 @@ terraform_plan_path: terraform.tfplan.json
 # Output format: markdown, text, json, or svg
 output_format: markdown
 
+# View of the svg diagram: modules or architecture
+# diagram_view: modules
+
+# Style of the svg diagram: flat or isometric (isometric is built on the architecture view)
+diagram_style: flat
+
+# Options of the isometric style (ignored by the flat style)
+diagram_grid: true          # floor grid
+diagram_labels: true        # resource labels
+diagram_arrow_width: 2      # 1 to 6 pixels
+diagram_width: 0            # 0 (computed) or 320 to 20000 pixels
+diagram_height: 0           # 0 (computed) or 320 to 20000 pixels
+diagram_background: light   # transparent, light or dark
+
 # Filters for resource selection
 filters:
   # Filter by resource types (empty array means no filtering)

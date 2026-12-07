@@ -110,7 +110,7 @@ SVG_SAMPLES_DIR ?= $(BUILD_DIR)/svg-samples
 svg-samples: build
 	./scripts/svg-samples.sh $(BUILD_DIR)/$(BINARY_NAME) $(SVG_SAMPLES_DIR)
 
-# Regenerate the example diagram embedded in the documentation
+# Regenerate the example diagrams (default view, architecture view, isometric style) embedded in the documentation
 .PHONY: svg-doc
 svg-doc:
 	./scripts/svg-doc.sh
@@ -162,7 +162,7 @@ help:
 	@echo "  deps         - Download dependencies"
 	@echo "  run          - Build and run the application on examples/sample-plan.json"
 	@echo "  svg-samples  - Render all sample plans as SVG into $(SVG_SAMPLES_DIR) with an index.html gallery"
-	@echo "  svg-doc      - Regenerate the example diagram used by the documentation"
+	@echo "  svg-doc      - Regenerate the example diagrams used by the documentation"
 	@echo "  fixtures     - Regenerate testdata/plans/{terraform,opentofu} (see testdata/README.md)"
 	@echo "  release      - Build for multiple platforms"
 	@echo "  help         - Show this help message"

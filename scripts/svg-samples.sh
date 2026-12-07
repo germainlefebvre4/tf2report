@@ -53,6 +53,11 @@ for f in testdata/plans/diagram/arch-*.json; do
   b="$(basename "$f" .json)"
   render diagram-architecture "$b" "$f" --view architecture
 done
+# Isometric style of every plan the architecture view accepts (the style needs that view).
+for f in testdata/plans/diagram/arch-*.json; do
+  b="$(basename "$f" .json)"
+  render diagram-isometric "$b" "$f" --style isometric
+done
 for f in testdata/plans/diagram/aws-network.json testdata/plans/diagram/modules-context.json; do
   b="$(basename "$f" .json)"
   render diagram-filters "$b-create" "$f" --action create

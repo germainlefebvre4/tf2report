@@ -54,6 +54,7 @@ func (l *Loader) Load(configPath string) (*Config, error) {
 	if err := l.v.Unmarshal(cfg); err != nil {
 		return nil, fmt.Errorf("failed to unmarshal config: %w", err)
 	}
+	cfg.DiagramViewSet = l.viewSet()
 
 	return cfg, nil
 }
@@ -72,11 +73,28 @@ func (l *Loader) loadConfigFile(path string) error {
 	return nil
 }
 
+// viewSet tells whether diagram_view comes from the file or from the environment
+// rather than from its default.
+func (l *Loader) viewSet() bool {
+	if l.v.InConfig("diagram_view") {
+		return true
+	}
+	_, ok := os.LookupEnv("TF2REPORT_DIAGRAM_VIEW")
+	return ok
+}
+
 func (l *Loader) setDefaults() {
 	l.v.SetDefault("terraform_plan_path", "terraform.tfplan.json")
 	l.v.SetDefault("output_format", "markdown")
 	l.v.SetDefault("diagram_view", "modules")
 	l.v.SetDefault("verbosity", "info")
+	l.v.SetDefault("diagram_style", "flat")
+	l.v.SetDefault("diagram_grid", true)
+	l.v.SetDefault("diagram_labels", true)
+	l.v.SetDefault("diagram_arrow_width", 2)
+	l.v.SetDefault("diagram_width", 0)
+	l.v.SetDefault("diagram_height", 0)
+	l.v.SetDefault("diagram_background", "light")
 	l.v.SetDefault("filters.resource_types", []string{})
 	l.v.SetDefault("filters.actions", []string{})
 }

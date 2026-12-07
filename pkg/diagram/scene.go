@@ -88,6 +88,9 @@ type Scene struct {
 	// ShowValues repeats Options.ShowValues, so that a renderer knows whether
 	// values were requested.
 	ShowValues bool
+	// Iso is the placement of the Scene on a floor grid, filled by LayoutIso for
+	// the isometric style. It is nil for the flat layouts.
+	Iso *IsoScene
 }
 
 // Container groups nodes: a provider, or a module instance inside a provider.

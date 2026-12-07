@@ -26,6 +26,16 @@ type SVGOptions struct {
 	// OnSkip, when set, is called for each icon file that is skipped. The
 	// formatter itself never writes to standard error.
 	OnSkip func(file, reason string)
+	// Style selects the rendering: flat (the default) or isometric. The isometric
+	// style always draws the architecture view.
+	Style Style
+	// Iso holds the render options of the isometric style; the flat style ignores
+	// them. Build it with NewIsoOptions. The zero value stands for the defaults
+	// (a valid IsoOptions never has an arrow width of 0).
+	Iso IsoOptions
+	// OnWarn, when set, is called once per readability warning of the isometric
+	// style, in a fixed order. The formatter itself never writes to standard error.
+	OnWarn func(string)
 }
 
 // SVGFormatter draws the resources of a plan as an SVG architecture diagram.
@@ -45,18 +55,28 @@ func (f *SVGFormatter) Format(plan *terraform.Plan, _ *terraform.Summary, w io.W
 	if err != nil {
 		return err
 	}
+	view := f.opts.View
+	if f.opts.Style == StyleIsometric {
+		view = diagram.ViewArchitecture
+	}
 	scene, err := diagram.Build(plan, diagram.Options{
 		TypeFiltered:   f.opts.TypeFiltered,
 		ActionFiltered: f.opts.ActionFiltered,
 		ShowValues:     f.opts.ShowValues,
-		View:           f.opts.View,
+		View:           view,
 	})
 	if err != nil {
 		return fmt.Errorf("failed to build diagram: %w", err)
 	}
-	diagram.Layout(scene)
 
-	doc := renderScene(scene, icons)
+	var doc string
+	if f.opts.Style == StyleIsometric {
+		diagram.LayoutIso(scene)
+		doc = renderIso(scene, icons, f.opts.Iso.orDefault(), f.opts.OnWarn)
+	} else {
+		diagram.Layout(scene)
+		doc = renderScene(scene, icons)
+	}
 	if _, err := io.WriteString(w, doc); err != nil {
 		return fmt.Errorf("failed to write svg: %w", err)
 	}
