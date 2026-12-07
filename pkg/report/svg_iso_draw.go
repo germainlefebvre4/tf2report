@@ -45,6 +45,9 @@ type isoDrawer struct {
 	ox, oy int
 }
 
+// shift moves a point by a pixel offset.
+func shift(p point, dx, dy int) point { return point{p.X + dx, p.Y + dy} }
+
 func (d *isoDrawer) pt(p point) string { return itoa(p.X+d.ox) + "," + itoa(p.Y+d.oy) }
 
 func (d *isoDrawer) bbox(r rectPx) string {
@@ -158,9 +161,22 @@ func (d *isoDrawer) writeSlab(f *floorGeo) {
 	box := rectPx{top[3].X, top[0].Y, top[1].X - top[3].X, max(low[3].Y, low[2].Y) - top[0].Y}
 	d.b.WriteString(`<g class="` + class + `" data-level="` + itoa(fl.Level) + `" data-bbox="` + d.bbox(box) + `">`)
 	d.b.WriteString("<title>" + esc(archTooltipText(c, d.scene.ShowValues)) + "</title>")
+	if fl.Level == 0 {
+		// Cast shadow of a top-level slab on the ground, towards the front-right.
+		d.b.WriteString(d.poly(d.th.shadow, "", ` class="shadow" opacity="`+d.th.shadowOp+`"`,
+			shift(low[3], 12, 8), shift(low[2], 12, 8), shift(low[1], 12, 8), shift(low[0], 12, 8)))
+	}
 	d.b.WriteString(d.poly(d.th.slabLeft[lvl], "", "", top[3], top[2], low[2], low[3]))
 	d.b.WriteString(d.poly(d.th.slabRight[lvl], "", "", top[2], top[1], low[1], low[2]))
 	d.b.WriteString(d.poly(d.th.slabFill[lvl], stroke, extra, top[0], top[1], top[2], top[3]))
+	if !c.Placeholder {
+		// Header band tint, then the outline again so that the band never eats the edge.
+		hd := fl.Header
+		d.b.WriteString(d.poly(d.th.headerFill[lvl], "", ` class="slab-header"`,
+			project(hd.GX, hd.GY, f.zTop), project(hd.GX+hd.GW, hd.GY, f.zTop),
+			project(hd.GX+hd.GW, hd.GY+hd.GD, f.zTop), project(hd.GX, hd.GY+hd.GD, f.zTop)))
+		d.b.WriteString(d.poly("none", stroke, extra, top[0], top[1], top[2], top[3]))
+	}
 	d.writeHeader(f)
 	d.b.WriteString("</g>\n")
 }
@@ -217,8 +233,11 @@ func (d *isoDrawer) writeBlock(s *slotGeo) {
 		up[i] = point{p.X, p.Y - blockH}
 	}
 
-	d.b.WriteString(`<g class="` + class + `" role="img" tabindex="0" color="` + d.th.text + `" data-bbox="` + d.bbox(s.box) + `">`)
+	d.b.WriteString(`<g class="` + class + `" role="img" tabindex="0" color="` + stroke + `" data-bbox="` + d.bbox(s.box) + `">`)
 	d.b.WriteString("<title>" + esc(nodeTooltip(n, d.scene.ShowValues)) + "</title>")
+	// Contact shadow on the slab, towards the front-right (light from the top-left).
+	d.b.WriteString(d.poly(d.th.shadow, "", ` class="shadow" opacity="`+d.th.shadowOp+`"`,
+		shift(ground[0], 10, 5), shift(ground[1], 12, 6), shift(ground[2], 10, 7), shift(ground[3], 6, 6)))
 	d.b.WriteString(`<g class="faces"`)
 	if style.opacity != "" {
 		d.b.WriteString(` opacity="` + style.opacity + `"`)
@@ -227,6 +246,10 @@ func (d *isoDrawer) writeBlock(s *slotGeo) {
 	d.b.WriteString(d.poly(faces.left, stroke, extra, up[3], up[2], ground[2], ground[3]))
 	d.b.WriteString(d.poly(faces.right, stroke, extra, up[2], up[1], ground[1], ground[2]))
 	d.b.WriteString(d.poly(faces.top, stroke, extra, up[0], up[1], up[2], up[3]))
+	// Bevel: a light line just inside the front rim of the top face.
+	d.b.WriteString(`<path class="bevel" d="M` + d.pt(shift(up[3], 2, 0)) + `L` + d.pt(shift(up[2], 0, -2)) + `L` +
+		d.pt(shift(up[1], -2, 0)) + `" fill="none" stroke="` + d.th.bevel + `" stroke-opacity="` + d.th.bevelOp +
+		`" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`)
 	if id, ok := d.chain[n]; ok {
 		d.b.WriteString(`<use href="#icon-` + esc(id) + `" x="` + itoa(iconInset) + `" y="` + itoa(iconInset) + `" width="` +
 			itoa(iconSpan) + `" height="` + itoa(iconSpan) + `" transform="matrix(7 4 -7 4 ` + itoa(up[0].X+d.ox) + ` ` +
@@ -262,14 +285,24 @@ func (d *isoDrawer) writeLabel(s *slotGeo) {
 // the block or to the header band.
 func (d *isoDrawer) writeEdges(routes []isoRoute) {
 	d.b.WriteString(`<g class="edges">` + "\n")
-	for _, r := range routes {
+	pts := func(r isoRoute) string {
 		parts := make([]string, len(r.pts))
 		for i, p := range r.pts {
 			parts[i] = d.pt(p)
 		}
+		return strings.Join(parts, " ")
+	}
+	// Casings first: a wide under-stroke in the page color keeps every arrow readable
+	// where it crosses a slab edge, the grid or another arrow.
+	for _, r := range routes {
+		d.b.WriteString(`<polyline class="edge-casing" aria-hidden="true" points="` + pts(r) + `" fill="none" stroke="` + d.th.casing +
+			`" stroke-opacity="0.9" stroke-width="` + itoa(d.opts.ArrowWidth+4) + `" stroke-linejoin="round" stroke-linecap="round"/>` + "\n")
+	}
+	for _, r := range routes {
+		parts := []string{pts(r)}
 		d.b.WriteString(`<polyline class="edge" data-from="` + esc(r.from.Address) + `" data-to="` + esc(r.to.Address) +
 			`" points="` + strings.Join(parts, " ") + `" fill="none" stroke="` + d.th.arrow + `" stroke-width="` +
-			itoa(d.opts.ArrowWidth) + `" stroke-linejoin="round" marker-end="url(#arrow)"/>` + "\n")
+			itoa(d.opts.ArrowWidth) + `" stroke-linejoin="round" marker-end="url(#arrow)" stroke-linecap="round"/>` + "\n")
 	}
 	d.b.WriteString("</g>\n")
 }

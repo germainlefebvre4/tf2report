@@ -25,6 +25,11 @@ Applies to `--style isometric`. The flat documents are unchanged (spec 002 to 00
 | Block label | `label`, `data-bbox` | At most two lines of 15 characters; absent with `--labels=false`. |
 | Arrow | `edge`, `data-from`, `data-to` | Polyline on the isometric axes with a `marker-end` head and a short vertical stem at each end that joins it to the block foot or the header band; stroke width is the option. The head grows with the stroke width but never exceeds 12 px (`maxHeadPx`), so a thick arrow keeps a proportionate head. |
 
+Decoration, no meaning and ignored by the guarantees below: `shadow` polygons (contact shadow of a block,
+cast shadow of a top-level slab), a `slab-header` tint on the header band of a slab, a `bevel` path on the
+front rim of a block top face, and `edge-casing` polylines (`aria-hidden`, drawn before the arrows) that keep an
+arrow readable over slabs and grid.
+
 `data-bbox` is `x,y,w,h` in image pixels, written for tests and for tools; consumers can ignore it.
 
 ## Guarantees (each is tested on the output)
