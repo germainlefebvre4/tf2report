@@ -194,9 +194,9 @@ func (d *isoDrawer) writeHeader(f *floorGeo) {
 	if c.Backing != nil {
 		iconColor = d.th.stroke[c.Backing.Status]
 	}
-	d.b.WriteString(`<g class="slab-label" color="` + iconColor + `" data-bbox="` + d.bbox(h.box) + `" data-line="` + d.pt(h.from) + `,` + d.pt(h.to) +
+	d.b.WriteString(`<g class="slab-label" data-bbox="` + d.bbox(h.box) + `" data-line="` + d.pt(h.from) + `,` + d.pt(h.to) +
 		`" transform="translate(` +
-		itoa(h.origin.X+d.ox) + ` ` + itoa(h.origin.Y+d.oy) + `) skewY(` + itoa(skewAngle) + `)">`)
+		itoa(h.origin.X+d.ox) + ` ` + itoa(h.origin.Y+d.oy) + `) skewY(` + itoa(skewAngle) + `)" color="` + iconColor + `">`)
 	x := headerTextX
 	if hasIcon {
 		d.b.WriteString(`<use href="#icon-` + esc(id) + `" x="` + itoa(x) + `" y="` + itoa(headerIconY) + `" width="` +

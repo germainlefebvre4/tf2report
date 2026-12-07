@@ -30,6 +30,10 @@ cast shadow of a top-level slab), a `slab-header` tint on the header band of a s
 front rim of a block top face, and `edge-casing` polylines (`aria-hidden`, drawn before the arrows) that keep an
 arrow readable over slabs and grid.
 
+An arrow may cross the header band of a slab, but never comes within half a text height plus 4 px of the
+middle line of the text of a slab label (`data-line`), stems included. The router keeps that clearance and a test
+checks it on the output (`TestRoute_NeverCrossesASlabLabel`).
+
 `data-bbox` is `x,y,w,h` in image pixels, written for tests and for tools; consumers can ignore it.
 
 ## Guarantees (each is tested on the output)

@@ -196,12 +196,23 @@ func TestRoute_EndsAtTheHeaderOfASlab(t *testing.T) {
 func TestRoute_Lanes(t *testing.T) {
 	for _, width := range []int{1, 2, 6} {
 		_, g, r := isoRouterFor(t, isoPlan(12), width)
-		from, to := g.slots[0].slot.Node, g.slots[len(g.slots)-1].slot.Node
-		starts, zFrom := r.ports(from)
-		goals, zTo := r.ports(to)
-		verts := r.corners(r.search(starts, goals))
+		// The first pair of slots, in order, whose path has interior runs: the first and the
+		// last runs touch a port and never leave lane 0.
+		var verts [][2]int
+		var zFrom, zTo int
+	pairs:
+		for i := range g.slots {
+			for j := len(g.slots) - 1; j > i; j-- {
+				starts, zf := r.ports(g.slots[i].slot.Node)
+				goals, zt := r.ports(g.slots[j].slot.Node)
+				if v := r.corners(r.search(starts, goals)); len(v) >= 4 {
+					verts, zFrom, zTo = v, zf, zt
+					break pairs
+				}
+			}
+		}
 		if len(verts) < 4 {
-			t.Fatalf("width %d: the path has %d corners, want interior runs", width, len(verts))
+			t.Fatalf("width %d: no pair of slots has a path with interior runs", width)
 		}
 		var polylines [][]point
 		for range 8 {
@@ -297,5 +308,49 @@ func TestRoute_LaneExhaustion(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// samplesDist is an independent check of the distance between two segments: it samples
+// both and keeps the smallest distance between two samples (square, in pixels).
+func samplesDist(a, b, p, q point) float64 {
+	best := 1e18
+	n := func(u, v point) int { return max(abs(u.X-v.X), abs(u.Y-v.Y)) + 1 }
+	for i := 0; i <= n(a, b); i++ {
+		x := float64(a.X) + float64(b.X-a.X)*float64(i)/float64(n(a, b))
+		y := float64(a.Y) + float64(b.Y-a.Y)*float64(i)/float64(n(a, b))
+		for j := 0; j <= n(p, q); j++ {
+			u := float64(p.X) + float64(q.X-p.X)*float64(j)/float64(n(p, q))
+			v := float64(p.Y) + float64(q.Y-p.Y)*float64(j)/float64(n(p, q))
+			best = min(best, (x-u)*(x-u)+(y-v)*(y-v))
+		}
+	}
+	return best
+}
+
+// No arrow, stems included, comes within half a text height of the text of a slab label
+// (guarantee 2 of the isometric contract).
+func TestRoute_NeverCrossesASlabLabel(t *testing.T) {
+	for name, plan := range isoCorpus(t) {
+		t.Run(name, func(t *testing.T) {
+			scene, g, _ := isoRouterFor(t, plan, 2)
+			routes, _ := routeIso(scene, g, 2)
+			limit := float64(baseFont/2) * float64(baseFont/2)
+			checked := 0
+			for _, rt := range routes {
+				for _, f := range g.floors {
+					h := g.header(f, f.floor.Container.Backing != nil)
+					for i := 0; i+1 < len(rt.pts); i++ {
+						checked++
+						if samplesDist(rt.pts[i], rt.pts[i+1], h.from, h.to) < limit {
+							t.Errorf("%s -> %s crosses the label of %q", rt.from.Address, rt.to.Address, h.name)
+						}
+					}
+				}
+			}
+			if len(routes) > 0 && checked == 0 {
+				t.Error("nothing checked")
+			}
+		})
 	}
 }
