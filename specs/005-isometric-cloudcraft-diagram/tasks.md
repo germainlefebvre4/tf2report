@@ -314,3 +314,8 @@ Task: "Light palette in pkg/report/svg_iso_theme.go"
   (conventions, T062); FR-022 (T055 to T059).
 - Verify tests fail before implementing; commit after each task or logical group.
 - Avoid: editing the flat code paths, floats in output values, map iteration on output paths.
+
+## Phase 9: Convergence
+
+- [ ] T065 Measure the distance between every arrow and every slab label on the isometric corpus (aws, azure, gcp, modules, iso10, iso50), then move the arrival point of an arrow on a slab header band away from the label text, or raise the label margin of the router above the 4 px used today, so that no arrow end or run lies within a documented clearance of a slab label; extend `svg_iso_geometry_test.go` with that clearance and regenerate the isometric goldens per FR-008, US2/AC4 (partial)
+- [X] T066 Record the arrow head cap (`maxHeadPx` 12 px, `headSize`) and the mid-grey grid of the transparent background in `contracts/svg-isometric-contract.md` and `research.md`, or remove them if they are not wanted, per FR-007, FR-010 (unrequested)

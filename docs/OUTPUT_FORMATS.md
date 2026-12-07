@@ -246,7 +246,7 @@ Options of the isometric style:
 | `--style` | `diagram_style` | `TF2REPORT_DIAGRAM_STYLE` | `flat` | `flat`, `isometric` | Style of the svg diagram |
 | `--grid` | `diagram_grid` | `TF2REPORT_DIAGRAM_GRID` | `true` | `true`, `false` | Draw the floor grid |
 | `--labels` | `diagram_labels` | `TF2REPORT_DIAGRAM_LABELS` | `true` | `true`, `false` | Draw the label of each resource (names stay in tooltips) |
-| `--arrow-width` | `diagram_arrow_width` | `TF2REPORT_DIAGRAM_ARROW_WIDTH` | `2` | 1 to 6 | Arrow thickness in pixels |
+| `--arrow-width` | `diagram_arrow_width` | `TF2REPORT_DIAGRAM_ARROW_WIDTH` | `2` | 1 to 6 | Arrow thickness in pixels; the head grows with it up to 12 px |
 | `--width` | `diagram_width` | `TF2REPORT_DIAGRAM_WIDTH` | `0` | 0, or 320 to 20000 | Width of the image in pixels; 0 is computed |
 | `--height` | `diagram_height` | `TF2REPORT_DIAGRAM_HEIGHT` | `0` | 0, or 320 to 20000 | Height of the image in pixels; 0 is computed |
 | `--background` | `diagram_background` | `TF2REPORT_DIAGRAM_BACKGROUND` | `light` | `transparent`, `light`, `dark` | Background of the image |
@@ -257,7 +257,7 @@ Size rules:
 
 - With neither `--width` nor `--height`, the image has its natural size, computed from the content.
 - With one of them, the other follows the aspect ratio. With both, the drawing keeps its ratio and is centered in the image.
-- The `transparent` background draws no page color; it uses the light palette and a thin white halo around every text so that the text stays readable on a dark page. `dark` uses a dark palette.
+- The `transparent` background draws no page color; it uses the light palette, a mid-grey grid that shows on a light and on a dark page, and a thin white halo around every text so that the text stays readable on a dark page. `dark` uses a dark palette.
 
 Warnings, written to the error output and never to the image:
 

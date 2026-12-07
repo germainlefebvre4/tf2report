@@ -248,3 +248,14 @@ them, so a regression is visible, without a hard bound beyond zero for labels.
 bounding boxes in the SVG makes the test simple, and they are harmless to consumers.
 
 **Alternatives**: assert only on the layout structures (would not catch projection or text bugs).
+
+## R-012: Arrow head cap and transparent grid (added after review of the rendered images)
+
+**Decision**: the arrow head scales with the stroke width (`markerUnits="strokeWidth"`) but is capped at
+12 px: the marker size is `min(4, 12 / width)` stroke widths, so widths 1 to 3 keep the default head and
+widths 4 to 6 get a head of 12, 10 and 12 px. On a transparent background the grid is a mid grey
+(`#8b949e`) instead of the light grey of the light palette.
+
+**Rationale**: at width 5 the uncapped head measured 20 px and dominated the blocks; the light grid
+glared on a dark page. Both changes stay inside their own option (arrow width, background), as FR-010
+and SC-004 require.
