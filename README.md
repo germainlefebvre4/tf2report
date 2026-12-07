@@ -176,7 +176,7 @@ Use `--style isometric` (or `diagram_style: isometric`, or `TF2REPORT_DIAGRAM_ST
 | `--height` | `diagram_height` | `0` (computed) | 0, or 320 to 20000 |
 | `--background` | `diagram_background` | `light` | `transparent`, `light`, `dark` |
 
-The `transparent` background keeps the light palette, with a mid-grey grid and a white halo around every text, so that it reads on a light or a dark page. The arrow head grows with `--arrow-width` up to 12 px.
+The `transparent` background keeps the light palette, with a mid-grey grid and a white halo around every text, so that it reads on a light or a dark page. The arrow head grows with `--arrow-width` up to 16 px.
 
 Each key has a variable `TF2REPORT_DIAGRAM_<KEY>` (for example `TF2REPORT_DIAGRAM_ARROW_WIDTH`); a flag wins over the environment, which wins over the file.
 

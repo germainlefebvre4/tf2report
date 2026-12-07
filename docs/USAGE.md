@@ -25,7 +25,7 @@ tf2report --plan <path-to-plan.json>
 - `--view <view>` - View of the svg diagram: `modules` (default, group by provider and module) or `architecture` (group by network, subnet and function); ignored by other formats. Also `diagram_view` and `TF2REPORT_DIAGRAM_VIEW`
 - `--style <style>` - Style of the svg diagram: `flat` (default) or `isometric` (built on the architecture view); ignored by other formats. Also `diagram_style` and `TF2REPORT_DIAGRAM_STYLE`
 - `--grid`, `--labels` - Show the floor grid and the resource labels of the isometric style (both on by default; `--grid=false` turns one off)
-- `--arrow-width <1-6>` - Arrow thickness in pixels of the isometric style (default 2; the head grows with it, up to 12 px)
+- `--arrow-width <1-6>` - Arrow thickness in pixels of the isometric style (default 2; the head grows with it, up to 16 px)
 - `--width <px>`, `--height <px>` - Size of the isometric image: 0 (computed, default) or 320 to 20000
 - `--background <name>` - Background of the isometric image: `transparent`, `light` (default) or `dark`
 - `--show-values` - Show previous and new values of non-sensitive attributes in svg tooltips (off by default, flag only, ignored by other formats)

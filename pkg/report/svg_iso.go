@@ -139,16 +139,19 @@ func (d *isoDrawer) describe() string {
 	return itoa(len(d.scene.Nodes)) + " resources: " + strings.Join(parts, ", ")
 }
 
-// maxHeadPx is the largest arrow head, in pixels.
-const maxHeadPx = 12
+// maxHeadScale is the head size, in stroke widths, of a thin arrow.
+const maxHeadScale = 6
 
-// headSize is the marker size in stroke widths: 4 (as for the default width) for thin
+// maxHeadPx is the largest arrow head, in pixels.
+const maxHeadPx = 16
+
+// headSize is the marker size in stroke widths: 6 for thin
 // arrows, then smaller so that the head never exceeds maxHeadPx.
 func headSize(arrowWidth int) int {
 	if arrowWidth < 1 {
 		arrowWidth = 1
 	}
-	return max(1, min(4, maxHeadPx/arrowWidth))
+	return max(1, min(maxHeadScale, maxHeadPx/arrowWidth))
 }
 
 func (d *isoDrawer) writeDefs(used map[string]icon) {

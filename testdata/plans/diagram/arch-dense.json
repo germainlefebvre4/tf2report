@@ -1,0 +1,1326 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "resource_changes": [
+    {
+      "address": "aws_vpc.main",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "main"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_subnet.s0",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "s0",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "s0"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_subnet.s1",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "s1",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "s1"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_subnet.s2",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "s2",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "s2"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_subnet.s3",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "s3",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "s3"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket.assets",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "assets"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket.logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "logs"
+        },
+        "after": {
+          "name": "logs"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_sqs_queue.jobs",
+      "mode": "managed",
+      "type": "aws_sqs_queue",
+      "name": "jobs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "jobs"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_iam_role.app",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "app"
+        },
+        "after": {
+          "name": "app"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_lb.front",
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "front",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "front"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_db_instance.main",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "name": "main"
+        },
+        "after": {
+          "name": "main"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app0",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app0",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app0"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app1",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app1",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "name": "app1"
+        },
+        "after": {
+          "name": "app1"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app2",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app2",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "name": "app2"
+        },
+        "after": null,
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app3",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app3",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "name": "app3"
+        },
+        "after": {
+          "name": "app3"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app4",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app4",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "app4"
+        },
+        "after": {
+          "name": "app4"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app5",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app5",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app5"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app6",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app6",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app6"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app7",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app7",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app7"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app8",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app8",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "name": "app8"
+        },
+        "after": {
+          "name": "app8"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app9",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app9",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "name": "app9"
+        },
+        "after": null,
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app10",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app10",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "name": "app10"
+        },
+        "after": {
+          "name": "app10"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app11",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app11",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "app11"
+        },
+        "after": {
+          "name": "app11"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app12",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app12",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app12"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app13",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app13",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app13"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app14",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app14",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app14"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app15",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app15",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "name": "app15"
+        },
+        "after": {
+          "name": "app15"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app16",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app16",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "name": "app16"
+        },
+        "after": null,
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app17",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app17",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "name": "app17"
+        },
+        "after": {
+          "name": "app17"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app18",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app18",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "app18"
+        },
+        "after": {
+          "name": "app18"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app19",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app19",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app19"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app20",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app20",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app20"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app21",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app21",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "app21"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app22",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app22",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "name": "app22"
+        },
+        "after": {
+          "name": "app22"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app23",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app23",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "name": "app23"
+        },
+        "after": null,
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_vpc.main",
+          "mode": "managed",
+          "type": "aws_vpc",
+          "name": "main",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            }
+          }
+        },
+        {
+          "address": "aws_subnet.s0",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "s0",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_subnet.s1",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "s1",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_subnet.s2",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "s2",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_subnet.s3",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "s3",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_s3_bucket.assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "assets",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            }
+          }
+        },
+        {
+          "address": "aws_s3_bucket.logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "logs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            }
+          }
+        },
+        {
+          "address": "aws_sqs_queue.jobs",
+          "mode": "managed",
+          "type": "aws_sqs_queue",
+          "name": "jobs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            }
+          }
+        },
+        {
+          "address": "aws_iam_role.app",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "app",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            }
+          }
+        },
+        {
+          "address": "aws_lb.front",
+          "mode": "managed",
+          "type": "aws_lb",
+          "name": "front",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s0.id",
+                "aws_subnet.s0",
+                "aws_subnet.s1.id",
+                "aws_subnet.s1"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_db_instance.main",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "main",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s2.id",
+                "aws_subnet.s2"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app0",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app0",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s0.id",
+                "aws_subnet.s0"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app1",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app1",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s1.id",
+                "aws_subnet.s1",
+                "aws_s3_bucket.assets.id",
+                "aws_s3_bucket.assets"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app2",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app2",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s2.id",
+                "aws_subnet.s2",
+                "aws_db_instance.main.id",
+                "aws_db_instance.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app3",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app3",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s3.id",
+                "aws_subnet.s3"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app4",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app4",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s0.id",
+                "aws_subnet.s0"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app5",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app5",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s1.id",
+                "aws_subnet.s1"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app6",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app6",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s2.id",
+                "aws_subnet.s2",
+                "aws_s3_bucket.assets.id",
+                "aws_s3_bucket.assets"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app7",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app7",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s3.id",
+                "aws_subnet.s3"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app8",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app8",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s0.id",
+                "aws_subnet.s0"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app9",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app9",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s1.id",
+                "aws_subnet.s1",
+                "aws_db_instance.main.id",
+                "aws_db_instance.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app10",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app10",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s2.id",
+                "aws_subnet.s2"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app11",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app11",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s3.id",
+                "aws_subnet.s3",
+                "aws_s3_bucket.assets.id",
+                "aws_s3_bucket.assets"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app12",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app12",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s0.id",
+                "aws_subnet.s0"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app13",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app13",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s1.id",
+                "aws_subnet.s1"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app14",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app14",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s2.id",
+                "aws_subnet.s2"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app15",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app15",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s3.id",
+                "aws_subnet.s3"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app16",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app16",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s0.id",
+                "aws_subnet.s0",
+                "aws_s3_bucket.assets.id",
+                "aws_s3_bucket.assets",
+                "aws_db_instance.main.id",
+                "aws_db_instance.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app17",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app17",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s1.id",
+                "aws_subnet.s1"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app18",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app18",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s2.id",
+                "aws_subnet.s2"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app19",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app19",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s3.id",
+                "aws_subnet.s3"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app20",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app20",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s0.id",
+                "aws_subnet.s0"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app21",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app21",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s1.id",
+                "aws_subnet.s1",
+                "aws_s3_bucket.assets.id",
+                "aws_s3_bucket.assets"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app22",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app22",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s2.id",
+                "aws_subnet.s2"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_instance.app23",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app23",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "x"
+            },
+            "refs": {
+              "references": [
+                "aws_subnet.s3.id",
+                "aws_subnet.s3",
+                "aws_db_instance.main.id",
+                "aws_db_instance.main"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

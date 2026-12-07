@@ -259,3 +259,7 @@ widths 4 to 6 get a head of 12, 10 and 12 px. On a transparent background the gr
 **Rationale**: at width 5 the uncapped head measured 20 px and dominated the blocks; the light grid
 glared on a dark page. Both changes stay inside their own option (arrow width, background), as FR-010
 and SC-004 require.
+
+**Revision (visual polish)**: the head of a thin arrow was too small to read on a full-size diagram (8 px at
+the default width). The marker size is now `min(6, 16 / width)` stroke widths: widths 1 and 2 get a head of 6
+and 12 px, width 3 gets 15 px, widths 4 to 6 get 16, 15 and 12 px. Cap: 16 px (`maxHeadPx`).

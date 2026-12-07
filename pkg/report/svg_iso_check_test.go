@@ -86,7 +86,7 @@ func TestSVGIso_Warnings(t *testing.T) {
 }
 
 func TestHeadSize(t *testing.T) {
-	for w, want := range map[int]int{0: 4, 1: 4, 2: 4, 3: 4, 4: 3, 5: 2, 6: 2} {
+	for w, want := range map[int]int{0: 6, 1: 6, 2: 6, 3: 5, 4: 4, 5: 3, 6: 2} {
 		if got := headSize(w); got != want {
 			t.Errorf("headSize(%d) = %d, want %d", w, got, want)
 		}

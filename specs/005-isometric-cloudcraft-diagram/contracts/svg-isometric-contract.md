@@ -23,7 +23,7 @@ Applies to `--style isometric`. The flat documents are unchanged (spec 002 to 00
 | Slab | `slab <kind>` and `data-level` | Top face, left and right sides, `<title>` tooltip, label in its header band (the skewed label text carries `data-line`, the middle of its baseline as `x1,y1,x2,y2`, because its bounding box is a large diagonal). A resource-backed slab shows icon, name and status symbol, and the tooltip of the resource. A placeholder is dashed and muted. |
 | Block | `block status-<status>` plus `context` for muted, `data-bbox` | Three faces, icon on the top face (`<use>` of a shared `<symbol>`), `<title>` tooltip, `role="img"`, `tabindex="0"`. |
 | Block label | `label`, `data-bbox` | At most two lines of 15 characters; absent with `--labels=false`. |
-| Arrow | `edge`, `data-from`, `data-to` | Polyline on the isometric axes with a `marker-end` head and a short vertical stem at each end that joins it to the block foot or the header band; stroke width is the option. The head grows with the stroke width but never exceeds 12 px (`maxHeadPx`), so a thick arrow keeps a proportionate head. |
+| Arrow | `edge`, `data-from`, `data-to` | Polyline on the isometric axes with a `marker-end` head and a short vertical stem at each end that joins it to the block foot or the header band; stroke width is the option. The head grows with the stroke width but never exceeds 16 px (`maxHeadPx`), so a thick arrow keeps a proportionate head. |
 
 Decoration, no meaning and ignored by the guarantees below: `shadow` polygons (contact shadow of a block,
 cast shadow of a top-level slab), a `slab-header` tint on the header band of a slab, a `bevel` path on the
