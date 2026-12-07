@@ -176,6 +176,8 @@ Use `--style isometric` (or `diagram_style: isometric`, or `TF2REPORT_DIAGRAM_ST
 | `--height` | `diagram_height` | `0` (computed) | 0, or 320 to 20000 |
 | `--background` | `diagram_background` | `light` | `transparent`, `light`, `dark` |
 
+The `transparent` background keeps the light palette, with a mid-grey grid and a white halo around every text, so that it reads on a light or a dark page. The arrow head grows with `--arrow-width` up to 12 px.
+
 Each key has a variable `TF2REPORT_DIAGRAM_<KEY>` (for example `TF2REPORT_DIAGRAM_ARROW_WIDTH`); a flag wins over the environment, which wins over the file.
 
 Readability rules: text is never drawn below 10 px at the requested size, and when the requested `--width` or `--height` would shrink it below that, or when the image is larger than 6000 px on a side, a warning is written to the error output and the image is still produced. For a large plan, filter with `--type` or `--action`, or use `--style flat`. The scene is drawn by tf2report with plain SVG shapes; the icons keep the licences described in `pkg/report/icons/vendor/NOTICE.md`.
