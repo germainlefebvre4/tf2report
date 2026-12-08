@@ -109,7 +109,8 @@ would spill off the slab); a 3 by 3 slot (labels would overlap neighbor blocks).
 
 **Decision**: `LayoutIso` reuses the order of the architecture `Scene` (it does not regroup). Inside a
 container: direct resources first, ordered by `(Layer, address)`, in rows of `ceil(sqrt(n))` slots
-capped at 5 columns; then child containers in rows of at most 3, as in `arch_layout.go`. Top level
+capped at 5 columns and centred across the floor, so a lone resource above wide child floors does not
+sit in a corner; then child containers in rows of at most 3, as in `arch_layout.go`. Top level
 containers (networks, standalone subnets, groups) are placed in rows of at most 2 along the floor,
 rows stacked along the depth axis, with a 2 cell gap. All sizes are integers in cells; ties are broken
 alphabetically.

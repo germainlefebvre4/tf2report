@@ -142,10 +142,13 @@ func placeIso(iso *IsoScene, b *isoBox, parent *IsoFloor, gx, gy, level int) {
 	floor := &iso.Floors[len(iso.Floors)-1]
 
 	cx, cy := gx+FloorPad, gy+FloorPad
+	// The resources are centred across the floor: a lone resource above wide child
+	// floors would otherwise sit in a corner with an empty band beside it.
+	nx := cx + (b.contentW-b.cols*SlotCells)/2
 	for i, n := range b.nodes {
 		iso.Slots = append(iso.Slots, IsoSlot{
 			Node: n, Floor: floor,
-			GX: cx + (i%b.cols)*SlotCells, GY: cy + (i/b.cols)*SlotCells,
+			GX: nx + (i%b.cols)*SlotCells, GY: cy + (i/b.cols)*SlotCells,
 		})
 	}
 	y := cy + b.nodesD
