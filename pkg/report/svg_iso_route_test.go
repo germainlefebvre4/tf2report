@@ -169,11 +169,13 @@ func TestRoute_StraightWhenAligned(t *testing.T) {
 	}
 }
 
-// An arrow towards a slab ends at the middle of its header band, at the elevation of the slab.
+// An arrow towards a slab ends on the back edge of its header band, at the elevation of the
+// slab: the first at the middle, the next ones beside it, never on the point of another arrow.
 func TestRoute_EndsAtTheHeaderOfASlab(t *testing.T) {
 	scene, g, _ := isoRouterFor(t, loadRealPlan(t, "diagram/arch-aws.json"), 2)
 	routes, _ := routeIso(scene, g, 2)
-	found := false
+	taken := map[point]string{}
+	found, shared := false, false
 	for _, rt := range routes {
 		i, ok := g.byBacker[rt.to]
 		if !ok {
@@ -181,13 +183,25 @@ func TestRoute_EndsAtTheHeaderOfASlab(t *testing.T) {
 		}
 		found = true
 		f := g.floors[i]
-		want := project(f.floor.GX+f.floor.GW/2, f.floor.GY+f.floor.GD-diagram.HeaderRows, f.zTop)
-		if last := rt.pts[len(rt.pts)-1]; last != want {
-			t.Errorf("%s ends at %v, want the middle of the header band %v", rt.to.Address, last, want)
+		mid := project(f.floor.GX+f.floor.GW/2, f.floor.GY+f.floor.GD-diagram.HeaderRows, f.zTop)
+		last := rt.pts[len(rt.pts)-1]
+		if _, seen := taken[last]; seen {
+			t.Errorf("%s: two arrows end on the same point %v", rt.to.Address, last)
+		}
+		taken[last] = rt.to.Address
+		// Same back edge: one cell along gx moves the point by (halfW, halfH) on screen.
+		if dx := (last.X - mid.X) / isoHalfW; last.Y-mid.Y != dx*isoHalfH || abs(dx) > slabPortReach {
+			t.Errorf("%s ends at %v, not within %d cells of the middle %v", rt.to.Address, last, slabPortReach, mid)
+		}
+		if last == mid {
+			shared = true
 		}
 	}
 	if !found {
 		t.Fatal("the plan has no arrow towards a slab")
+	}
+	if !shared {
+		t.Error("no arrow ends at the middle of a header band")
 	}
 }
 

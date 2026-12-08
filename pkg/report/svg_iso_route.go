@@ -39,7 +39,8 @@ type router struct {
 	blockV []bool // unit segment from a point along +gy
 	occ    []int32
 	lanes  map[laneKey]bool
-	hdr    [][2]point // middle line of the label of each floor, in pixels, by index in g.floors
+	hdr    [][2]point   // middle line of the label of each floor, in pixels, by index in g.floors
+	ended  map[int]bool // slab ports an arrow already starts or ends on
 
 	best  []int32
 	prev  []int32
@@ -64,7 +65,7 @@ func routeIso(s *diagram.Scene, g *isoGeometry, arrowWidth int) ([]isoRoute, int
 }
 
 func newRouter(g *isoGeometry, arrowWidth int) *router {
-	r := &router{g: g, w: g.iso.Width + 1, d: g.iso.Depth + 1, lanes: map[laneKey]bool{}}
+	r := &router{g: g, w: g.iso.Width + 1, d: g.iso.Depth + 1, lanes: map[laneKey]bool{}, ended: map[int]bool{}}
 	n := r.w * r.d
 	r.blockP = make([]bool, n)
 	r.blockH = make([]bool, n)
@@ -152,6 +153,12 @@ func (r *router) route(from, to *diagram.Node) isoRoute {
 		out.pts = r.fallbackLine(from, to)
 		return out
 	}
+	if _, ok := r.g.byBacker[from]; ok {
+		r.ended[path[0]] = true
+	}
+	if _, ok := r.g.byBacker[to]; ok {
+		r.ended[path[len(path)-1]] = true
+	}
 	verts := r.corners(path)
 	out.pts = r.assemble(verts, zFrom, zTo)
 	for _, p := range path {
@@ -177,9 +184,37 @@ func (r *router) ports(n *diagram.Node) ([][2]int, int) {
 	}
 	if i, ok := r.g.byBacker[n]; ok {
 		f := r.g.floors[i]
-		return [][2]int{{f.floor.GX + f.floor.GW/2, f.floor.GY + f.floor.GD - diagram.HeaderRows}}, f.zTop
+		return r.slabPorts(f), f.zTop
 	}
 	return nil, 0
+}
+
+// slabPortReach is how many cells either side of the middle of a header band an arrow
+// may end, when the middle is taken.
+const slabPortReach = 2
+
+// slabPorts lists the points where an arrow can end on a slab: the middle of the back
+// edge of its header band, or, when an arrow already ends there, the nearest free points
+// beside it. Two arrows to the same slab then end side by side instead of one on top of
+// the other, where their heads would merge. When every point is taken the middle is shared.
+func (r *router) slabPorts(f floorGeo) [][2]int {
+	fl := f.floor
+	y, mid := fl.GY+fl.GD-diagram.HeaderRows, fl.GX+fl.GW/2
+	if !r.ended[r.idx(mid, y)] {
+		return [][2]int{{mid, y}}
+	}
+	var free [][2]int
+	for k := 1; k <= slabPortReach; k++ {
+		for _, x := range []int{mid - k, mid + k} {
+			if x > fl.GX && x < fl.GX+fl.GW && !r.ended[r.idx(x, y)] {
+				free = append(free, [2]int{x, y})
+			}
+		}
+	}
+	if len(free) == 0 {
+		return [][2]int{{mid, y}}
+	}
+	return free
 }
 
 // stemClear tells whether the vertical stem at a point, from the foot at zBase up to

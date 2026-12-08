@@ -34,6 +34,9 @@ An arrow may cross the header band of a slab, but never comes within half a text
 middle line of the text of a slab label (`data-line`), stems included. The router keeps that clearance and a test
 checks it on the output (`TestRoute_NeverCrossesASlabLabel`).
 
+An arrow towards a slab ends on the back edge of its header band: the first at the middle, the next ones up to two
+cells beside it, so that two arrow heads never sit on the same point (`TestRoute_EndsAtTheHeaderOfASlab`).
+
 `data-bbox` is `x,y,w,h` in image pixels, written for tests and for tools; consumers can ignore it.
 
 ## Guarantees (each is tested on the output)
