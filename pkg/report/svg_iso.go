@@ -145,7 +145,7 @@ const maxHeadScale = 6
 // maxHeadPx is the largest arrow head, in pixels.
 const maxHeadPx = 16
 
-// headSize is the marker size in stroke widths: 6 for thin
+// headSize is the marker size in stroke widths: maxHeadScale for thin
 // arrows, then smaller so that the head never exceeds maxHeadPx.
 func headSize(arrowWidth int) int {
 	if arrowWidth < 1 {

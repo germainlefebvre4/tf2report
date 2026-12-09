@@ -305,6 +305,7 @@ func (z *sanitizer) start(t xml.StartElement) error {
 			if a.Name.Space != "" || !rootPresentation[a.Name.Local] {
 				continue
 			}
+			// writeStart has already rejected any invalid root attribute: no error left here.
 			if name, value, keep, err := checkAttr(a, z.family); err == nil && keep {
 				attrs.WriteString(" " + name + `="`)
 				_ = xml.EscapeText(&attrs, []byte(value))

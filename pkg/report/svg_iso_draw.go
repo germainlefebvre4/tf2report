@@ -296,16 +296,19 @@ func (d *isoDrawer) writeEdges(routes []isoRoute) {
 		}
 		return strings.Join(parts, " ")
 	}
+	points := make([]string, len(routes))
+	for i, r := range routes {
+		points[i] = pts(r)
+	}
 	// Casings first: a wide under-stroke in the page color keeps every arrow readable
 	// where it crosses a slab edge, the grid or another arrow.
-	for _, r := range routes {
-		d.b.WriteString(`<polyline class="edge-casing" aria-hidden="true" points="` + pts(r) + `" fill="none" stroke="` + d.th.casing +
+	for _, p := range points {
+		d.b.WriteString(`<polyline class="edge-casing" aria-hidden="true" points="` + p + `" fill="none" stroke="` + d.th.casing +
 			`" stroke-opacity="0.9" stroke-width="` + itoa(d.opts.ArrowWidth+4) + `" stroke-linejoin="round" stroke-linecap="round"/>` + "\n")
 	}
-	for _, r := range routes {
-		parts := []string{pts(r)}
+	for i, r := range routes {
 		d.b.WriteString(`<polyline class="edge" data-from="` + esc(r.from.Address) + `" data-to="` + esc(r.to.Address) +
-			`" points="` + strings.Join(parts, " ") + `" fill="none" stroke="` + d.th.arrow + `" stroke-width="` +
+			`" points="` + points[i] + `" fill="none" stroke="` + d.th.arrow + `" stroke-width="` +
 			itoa(d.opts.ArrowWidth) + `" stroke-linejoin="round" marker-end="url(#arrow)" stroke-linecap="round"/>` + "\n")
 	}
 	d.b.WriteString("</g>\n")
