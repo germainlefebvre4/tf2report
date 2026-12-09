@@ -213,3 +213,29 @@ func TestIconSet_VendorBetweenPackAndGlyph(t *testing.T) {
 		t.Errorf("user pack must win over the vendor icon")
 	}
 }
+
+// The presentation attributes of the root svg stay on the symbol, in a <g> that wraps the
+// children: without them a stroked glyph falls back to a solid black shape.
+func TestSanitizeIcon_KeepsRootPresentation(t *testing.T) {
+	const src = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24"><path d="M1 1L5 5"/></svg>`
+	ic, err := sanitizeIcon([]byte(src), "fam")
+	if err != nil {
+		t.Fatalf("sanitizeIcon: %v", err)
+	}
+	want := `<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L5 5"></path></g>`
+	if ic.inner != want {
+		t.Errorf("inner = %s\nwant    %s", ic.inner, want)
+	}
+
+	plain, err := sanitizeIcon([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" width="8"><path d="M1 1L5 5"/></svg>`), "fam")
+	if err != nil {
+		t.Fatalf("sanitizeIcon: %v", err)
+	}
+	if strings.Contains(plain.inner, "<g") {
+		t.Errorf("a root without presentation attributes must not be wrapped: %s", plain.inner)
+	}
+
+	if _, err := sanitizeIcon([]byte(`<svg xmlns="http://www.w3.org/2000/svg" fill="url(http://evil/x)"><path d="M1 1"/></svg>`), "fam"); err == nil {
+		t.Error("an external url() on the root must still reject the file")
+	}
+}

@@ -95,7 +95,7 @@ diagram_view: architecture
 - **Type:** Integer
 - **Default:** `2`
 - **Valid Values:** 1 to 6
-- **Description:** Arrow thickness in pixels of the isometric style; the arrow head grows with it, up to 12 px. `TF2REPORT_DIAGRAM_ARROW_WIDTH`; `--arrow-width` overrides it.
+- **Description:** Arrow thickness in pixels of the isometric style; the arrow head grows with it, up to 16 px. `TF2REPORT_DIAGRAM_ARROW_WIDTH`; `--arrow-width` overrides it.
 
 ### `diagram_width`, `diagram_height`
 

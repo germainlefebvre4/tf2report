@@ -402,7 +402,7 @@ Options of the isometric style:
 | `--style` | `diagram_style` | `TF2REPORT_DIAGRAM_STYLE` | `flat` | `flat`, `isometric` | Style of the svg diagram |
 | `--grid` | `diagram_grid` | `TF2REPORT_DIAGRAM_GRID` | `true` | `true`, `false` | Draw the floor grid |
 | `--labels` | `diagram_labels` | `TF2REPORT_DIAGRAM_LABELS` | `true` | `true`, `false` | Draw the label of each resource (names stay in tooltips) |
-| `--arrow-width` | `diagram_arrow_width` | `TF2REPORT_DIAGRAM_ARROW_WIDTH` | `2` | 1 to 6 | Arrow thickness in pixels; the head grows with it up to 12 px |
+| `--arrow-width` | `diagram_arrow_width` | `TF2REPORT_DIAGRAM_ARROW_WIDTH` | `2` | 1 to 6 | Arrow thickness in pixels; the head grows with it up to 16 px |
 | `--width` | `diagram_width` | `TF2REPORT_DIAGRAM_WIDTH` | `0` | 0, or 320 to 20000 | Width of the image in pixels; 0 is computed |
 | `--height` | `diagram_height` | `TF2REPORT_DIAGRAM_HEIGHT` | `0` | 0, or 320 to 20000 | Height of the image in pixels; 0 is computed |
 | `--background` | `diagram_background` | `TF2REPORT_DIAGRAM_BACKGROUND` | `light` | `transparent`, `light`, `dark` | Background of the image |

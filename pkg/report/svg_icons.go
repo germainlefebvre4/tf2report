@@ -248,6 +248,14 @@ type sanitizer struct {
 	stack    []string
 	viewBox  string
 	seenRoot bool
+	wrapped  bool // the root carried presentation attributes: its children sit in a <g>
+}
+
+// rootPresentation lists the presentation attributes of the root svg element that the
+// symbol must keep: without them a stroked glyph (fill none, stroke currentColor)
+// falls back to a solid black shape.
+var rootPresentation = map[string]bool{
+	"fill": true, "stroke": true, "stroke-width": true, "stroke-linecap": true, "stroke-linejoin": true,
 }
 
 func (z *sanitizer) token(tok xml.Token) error {
@@ -264,6 +272,8 @@ func (z *sanitizer) token(tok xml.Token) error {
 		z.stack = z.stack[:len(z.stack)-1]
 		if len(z.stack) > 0 {
 			z.out.WriteString("</" + t.Name.Local + ">")
+		} else if z.wrapped {
+			z.out.WriteString("</g>")
 		}
 	case xml.CharData:
 		if n := len(z.stack); n > 0 && (z.stack[n-1] == "title" || z.stack[n-1] == "desc") {
@@ -290,6 +300,22 @@ func (z *sanitizer) start(t xml.StartElement) error {
 	}
 	if root {
 		z.viewBox = vb
+		var attrs strings.Builder
+		for _, a := range t.Attr {
+			if a.Name.Space != "" || !rootPresentation[a.Name.Local] {
+				continue
+			}
+			// writeStart has already rejected any invalid root attribute: no error left here.
+			if name, value, keep, err := checkAttr(a, z.family); err == nil && keep {
+				attrs.WriteString(" " + name + `="`)
+				_ = xml.EscapeText(&attrs, []byte(value))
+				attrs.WriteString(`"`)
+			}
+		}
+		if attrs.Len() > 0 {
+			z.out.WriteString("<g" + attrs.String() + ">")
+			z.wrapped = true
+		}
 	}
 	z.stack = append(z.stack, t.Name.Local)
 	return nil

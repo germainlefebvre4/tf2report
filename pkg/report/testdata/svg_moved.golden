@@ -4,7 +4,7 @@
 <rect width="320" height="208" fill="#ffffff"/>
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
-<symbol id="icon-generic" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"></path></symbol>
+<symbol id="icon-generic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"></path></g></symbol>
 </defs>
 <g class="legend">
 <g transform="translate(24 24)"><rect x="0" y="0" width="40" height="20" rx="5" fill="#ffe8cc" stroke="#953800" stroke-width="2" stroke-dasharray="6 3"/><text x="20" y="14" text-anchor="middle" font-weight="bold" fill="#953800">~</text><text x="48" y="14" fill="#1f2328">update</text></g>

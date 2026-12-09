@@ -151,6 +151,9 @@ func slabLabelLines(t *testing.T, doc string) [][2]point {
 		}
 		out = append(out, [2]point{{v[0], v[1]}, {v[2], v[3]}})
 	}
+	if n := strings.Count(doc, `class="slab-label"`); len(out) != n {
+		t.Fatalf("parsed %d of %d slab labels: the markup changed, the overlap checks would pass vacuously", len(out), n)
+	}
 	return out
 }
 

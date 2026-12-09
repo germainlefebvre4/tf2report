@@ -87,8 +87,9 @@ func sizeIso(c *Container, edges []Edge) *isoBox {
 		if b.contentD > 0 {
 			b.contentD += FloorGap
 		}
-		for start := 0; start < len(b.kids); start += MaxChildCols {
-			row := b.kids[start:min(start+MaxChildCols, len(b.kids))]
+		perRow := balancedCols(len(b.kids), MaxChildCols)
+		for start := 0; start < len(b.kids); start += perRow {
+			row := b.kids[start:min(start+perRow, len(b.kids))]
 			b.rows = append(b.rows, row)
 			rowW, rowD := 0, 0
 			for _, k := range row {
@@ -103,6 +104,15 @@ func sizeIso(c *Container, edges []Edge) *isoBox {
 	b.w = max(b.contentW+2*FloorPad, MinFloorWidth)
 	b.d = b.contentD + 2*FloorPad + HeaderRows
 	return b
+}
+
+// balancedCols is the number of columns for n items in rows of at most maxCols: the
+// fewest rows that fit, then the narrowest rows for that count. Four child floors with
+// at most three per row make two rows of two, not a row of three and a lone floor, which
+// would leave most of the second row empty.
+func balancedCols(n, maxCols int) int {
+	rows := (n + maxCols - 1) / maxCols
+	return (n + rows - 1) / rows
 }
 
 // orderIsoNodes orders the direct resources of a container by layer, then address.
@@ -132,10 +142,13 @@ func placeIso(iso *IsoScene, b *isoBox, parent *IsoFloor, gx, gy, level int) {
 	floor := &iso.Floors[len(iso.Floors)-1]
 
 	cx, cy := gx+FloorPad, gy+FloorPad
+	// The resources are centred across the floor: a lone resource above wide child
+	// floors would otherwise sit in a corner with an empty band beside it.
+	nx := cx + (b.contentW-b.cols*SlotCells)/2
 	for i, n := range b.nodes {
 		iso.Slots = append(iso.Slots, IsoSlot{
 			Node: n, Floor: floor,
-			GX: cx + (i%b.cols)*SlotCells, GY: cy + (i/b.cols)*SlotCells,
+			GX: nx + (i%b.cols)*SlotCells, GY: cy + (i/b.cols)*SlotCells,
 		})
 	}
 	y := cy + b.nodesD

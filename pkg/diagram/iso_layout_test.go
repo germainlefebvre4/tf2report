@@ -323,3 +323,19 @@ func TestLayoutIso_EdgeCases(t *testing.T) {
 		}
 	})
 }
+
+func TestBalancedCols(t *testing.T) {
+	for _, c := range []struct{ n, max, want int }{
+		{1, 3, 1}, {2, 3, 2}, {3, 3, 3},
+		{4, 3, 2}, // two rows of two, not three and a lone floor
+		{5, 3, 3}, {6, 3, 3}, {7, 3, 3},
+		{8, 3, 3}, {9, 3, 3}, {10, 3, 3},
+	} {
+		if got := balancedCols(c.n, c.max); got != c.want {
+			t.Errorf("balancedCols(%d, %d) = %d, want %d", c.n, c.max, got, c.want)
+		}
+		if got := balancedCols(c.n, c.max); got > c.max || got < 1 {
+			t.Errorf("balancedCols(%d, %d) = %d outside 1..%d", c.n, c.max, got, c.max)
+		}
+	}
+}

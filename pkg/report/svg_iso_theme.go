@@ -24,6 +24,14 @@ type isoTheme struct {
 	faces     [5]faceColors // by diagram.Status
 	stroke    [5]string     // status stroke and symbol color, by diagram.Status
 	halo      string        // color of the halo around texts; empty for none
+
+	// Depth cues. Each is decoration only: no meaning rides on them.
+	shadow     string    // cast shadow of blocks and top-level slabs
+	shadowOp   string    // opacity of the cast shadow
+	headerFill [3]string // tint of the header band of a slab, by level
+	bevel      string    // light line along the front rim of a block top face
+	bevelOp    string    // opacity of the bevel
+	casing     string    // under-stroke of arrows, so they read over slabs and grid
 }
 
 // themeLight is also used for the transparent background, with a halo.
@@ -38,6 +46,13 @@ var themeLight = isoTheme{
 	muted:     colorMuted,
 	arrow:     colorEdge,
 	badgeFill: "#ffffff",
+
+	shadow:     "#1f2328",
+	shadowOp:   "0.16",
+	headerFill: [3]string{"#e4eaf1", "#dce3eb", "#d4dce6"},
+	bevel:      "#ffffff",
+	bevelOp:    "0.85",
+	casing:     "#ffffff",
 	faces: [5]faceColors{
 		diagram.StatusCreate:  {"#dafbe1", "#94c6a1", "#61a073"},
 		diagram.StatusUpdate:  {"#ffe8cc", "#daaa85", "#bf7e52"},
@@ -65,6 +80,13 @@ var themeDark = isoTheme{
 	muted:     "#8b949e",
 	arrow:     "#8b949e",
 	badgeFill: "#0d1117",
+
+	shadow:     "#000000",
+	shadowOp:   "0.45",
+	headerFill: [3]string{"#222b37", "#2b3543", "#364252"},
+	bevel:      "#ffffff",
+	bevelOp:    "0.22",
+	casing:     "#0d1117",
 	faces: [5]faceColors{
 		diagram.StatusCreate:  {"#0f3d1d", "#0b2e16", "#082210"},
 		diagram.StatusUpdate:  {"#4a2a05", "#382004", "#291703"},
